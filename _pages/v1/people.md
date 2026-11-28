@@ -1,10 +1,10 @@
 ---
-permalink: /people/
+permalink: /v1/people/
 title: "People"
 excerpt: "AITP Lab members"
 author_profile: false
-redirect_from:
-  - /students/
+sitemap: false
+robots: noindex
 ---
 
 <style>
@@ -95,6 +95,31 @@ redirect_from:
 .person-card .info.open {
   display: block;
 }
+.group-photo {
+  margin: 0 0 30px;
+}
+.group-photo img, .lab-life img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lab-life-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.lab-life-row figure {
+  margin: 0;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .lab-life-row {
+    flex-direction: column;
+  }
+  .lab-life-row figure {
+    flex: none !important;
+  }
+}
 @media (max-width: 768px) {
   .people-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -103,6 +128,11 @@ redirect_from:
 </style>
 
 {% assign people = site.data.people %}
+
+<figure class="group-photo">
+  <img src="/assets/web/people/social/group_pumpkin_patch_2026-10.jpg" alt="Lab members holding pumpkins in a pumpkin patch at sunset" width="1800" height="1013" decoding="async" />
+  
+</figure>
 
 ## Principal Investigator
 
@@ -147,6 +177,19 @@ redirect_from:
 </div>
 
 {% endfor %}
+
+## Lab Life
+
+<div class="lab-life">
+  <div class="lab-life-row">
+    <figure style="flex: 1.333 1 0;"><img src="/assets/web/people/social/lab_dinner_2026-10.jpg" alt="Lab members around a dinner table" width="1000" height="750" loading="lazy" decoding="async" /></figure>
+    <figure style="flex: 2.222 1 0;"><img src="/assets/web/people/social/campfire_2026-10.jpg" alt="Lab members toasting marshmallows around a campfire" width="1400" height="630" loading="lazy" decoding="async" /></figure>
+  </div>
+  <div class="lab-life-row">
+    <figure style="flex: 2.222 1 0;"><img src="/assets/web/people/social/corn_maze_2026-10.jpg" alt="Lab members posing with cardboard cutouts in front of a corn maze" width="1400" height="630" loading="lazy" decoding="async" /></figure>
+    <figure style="flex: 1.333 1 0;"><img src="/assets/web/people/social/maze_maps_2026-10.jpg" alt="Silhouettes holding up maze maps against the evening sky" width="1000" height="750" loading="lazy" decoding="async" /></figure>
+  </div>
+</div>
 
 <script>
 function initPeopleBtns() { document.querySelectorAll('.name-btn').forEach(function(btn) { if (btn.dataset.initialized) return; btn.dataset.initialized = 'true'; btn.addEventListener('click', function() { var targetId = btn.getAttribute('data-target'); var details = document.getElementById(targetId); var isOpen = details.classList.contains('open'); document.querySelectorAll('.person-card .info.open').forEach(function(el) { el.classList.remove('open'); }); document.querySelectorAll('.name-btn.active').forEach(function(b) { b.classList.remove('active'); }); if (!isOpen) { details.classList.add('open'); btn.classList.add('active'); } }); }); } document.addEventListener('DOMContentLoaded', initPeopleBtns); document.addEventListener('turbo:load', initPeopleBtns);

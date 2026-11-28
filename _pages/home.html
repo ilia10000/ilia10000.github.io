@@ -1,9 +1,28 @@
-<!doctype html>
+---
+permalink: /
+layout: null
+title: "AI Thought Partner Lab | Ilia Sucholutsky, Purdue CS"
+redirect_from:
+  - /about/
+  - /about.html
+  - /v2/index.html
+---
+{% raw %}<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Thought Partner Lab</title>
+<title>AI Thought Partner Lab | Ilia Sucholutsky, Purdue CS</title>
+<meta name="description" content="AI that thinks with people rather than instead of them. The AI Thought Partner Lab at Purdue Computer Science, directed by Ilia Sucholutsky, is building AI cognitive scientists.">
+<link rel="canonical" href="https://ilia10000.github.io/">
+<meta property="og:site_name" content="AI Thought Partner Lab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Thought Partner Lab | Ilia Sucholutsky, Purdue CS">
+<meta property="og:description" content="AI that thinks with people rather than instead of them. The AI Thought Partner Lab at Purdue Computer Science, directed by Ilia Sucholutsky, is building AI cognitive scientists.">
+<meta property="og:url" content="https://ilia10000.github.io/">
+<meta property="og:image" content="https://ilia10000.github.io/assets/web/thought_partners.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sucholutsky">
+<meta name="turbo-visit-control" content="reload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
   :root{
@@ -214,25 +233,25 @@
 <div class="page">
 
   <header class="mast">
-    <a class="name" href="index.html" aria-current="page">AI Thought Partner Lab <span>Purdue Computer Science</span></a>
+    <a class="name" href="/" aria-current="page">AI Thought Partner Lab <span>Purdue Computer Science</span></a>
     <nav class="nav" aria-label="Main">
       <div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="menu-research">Research</button>
         <div class="menu" id="menu-research">
-          <a href="understanding-ai.html">Studying AI systems</a>
+          <a href="/understanding-ai/">Studying AI systems</a>
           <span class="mh">AI thought partners</span>
-          <a class="sub" href="understanding-people.html">Understanding people</a>
-          <a class="sub" href="alignment.html">Foundations: shared representations and few-shot learning</a>
-          <a class="sub" href="working-with-ai.html">Working with AI</a>
-          <a href="thinking-together.html">Human-AI collectives</a>
+          <a class="sub" href="/understanding-people/">Understanding people</a>
+          <a class="sub" href="/alignment/">Foundations: shared representations and few-shot learning</a>
+          <a class="sub" href="/working-with-ai/">Working with AI</a>
+          <a href="/thinking-together/">Human-AI collectives</a>
         </div>
       </div>
-      <a href="papers.html">Papers</a>
-      <a href="people.html">People</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="news.html">News</a>
-      <a href="cv.html">CV</a>
-      <a href="contact.html">Contact</a>
-      <a href="join.html">Join</a>
+      <a href="/publications/">Papers</a>
+      <a href="/people/">People</a>
+      <a href="/teaching/">Teaching</a>
+      <a href="/news/">News</a>
+      <a href="/cv/">CV</a>
+      <a href="/contact/">Contact</a>
+      <a href="/join/">Join</a>
     </nav>
   </header>
 <script>document.querySelectorAll('.ddb').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o);}));document.addEventListener('click',e=>{document.querySelectorAll('.dd.open').forEach(d=>{if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false');}});});</script>
@@ -240,7 +259,7 @@
   <div class="open">
     <h1>AI that thinks with people rather than instead of them.</h1>
     <p class="lede">AI is changing how people work, think, and interact faster than we can study it. We are building AI cognitive scientists to keep up.</p>
-    <p class="who-line">Directed by Ilia Sucholutsky, Assistant Professor of Computer Science at Purdue. <a href="join.html">We are recruiting PhD students for Fall 2027.</a></p>
+    <p class="who-line">Directed by Ilia Sucholutsky, Assistant Professor of Computer Science at Purdue. <a href="/join/">We are recruiting PhD students for Fall 2027.</a></p>
   </div>
 
   <section class="part" id="program" style="padding-top:0;border-top:none">
@@ -248,7 +267,7 @@
     
     <p>We are building AI cognitive scientists: systems that propose executable hypotheses about a natural or artificial mind, select the experiments that best distinguish them, and validate the resulting models. In <a href="https://escholarship.org/uc/item/58x1x8qz">AutoRep</a> (Braga et al., CogSci 2026), a first step, AI scientists recovered known structures from similarity data and fit human similarity judgments well, but often found different models that fit equally well. In <a href="https://www.nature.com/articles/s41562-024-01991-9">Collins, Sucholutsky et al.</a> (2024), we argued that an AI thought partner needs a model of the person, behavior the person can understand, and a shared model of the world. We pursue this program in three thrusts: studying AI systems so people can oversee them, studying individual users so an AI partner can teach and advise them, and studying groups to design safe and effective human-AI collectives.</p>
   <figure class="herofig progfig">
-      <img src="assets/web/thought_partners.jpg" width="1000" height="295" alt="Three diagrams. Humans as thought partners: Alice and Bob each hold beliefs about the other and about the world, and produce a product of thought together. Machines as tools: Alice holds beliefs about the machine and the world; the machine only receives. Machines as thought partners: the machine also holds beliefs about Alice.">
+      <img src="/assets/web/thought_partners.jpg" width="1000" height="295" alt="Three diagrams. Humans as thought partners: Alice and Bob each hold beliefs about the other and about the world, and produce a product of thought together. Machines as tools: Alice holds beliefs about the machine and the world; the machine only receives. Machines as thought partners: the machine also holds beliefs about Alice.">
       <figcaption><b>From tools to thought partners.</b> Two people hold beliefs about each other and about the world. A tool holds no beliefs of its own. An AI thought partner also holds beliefs about the person. From <a href="https://www.nature.com/articles/s41562-024-01991-9"><i>Building machines that learn and think with people</i></a>, Nature Human Behaviour, 2024.</figcaption>
     </figure>
   </section>
@@ -258,10 +277,10 @@
     <p class="lead tight">As AI systems outpace the people overseeing them, we need scalable ways to find what they represent and where they fail.</p>
     <p class="body">Using methods from psychology, we found that GPT-4, though unbiased on explicit benchmarks, forms stereotyped associations that predict biased decisions (<a href="https://doi.org/10.1073/pnas.2416228122">Bai et al.</a>, PNAS 2025), and that LLMs tangle a number's size with how it is spelled (<a href="https://arxiv.org/abs/2502.01540">Marjieh, Veselovsky et al.</a>, TMLR 2026). We also found that AI agents prefer tests that confirm their hypotheses (<a href="https://arxiv.org/abs/2604.02485">Jhaveri et al.</a>, NeurIPS 2026). We are building AI cognitive scientists that find such failures automatically.</p>
     <figure class="solo">
-        <img src="assets/web/figs/marjieh2025what.jpg" width="1000" height="458" loading="lazy" alt="Eight similarity matrices over the integers 0 to 999: six from language models (GPT-4o, Llama-3.1-8B, Claude-3.5-Sonnet, DeepSeek-V3, Llama-3.1-70B, Mixtral-8x22B) and two reference patterns, Levenshtein edit distance and log-linear numerical distance.">
+        <img src="/assets/web/figs/marjieh2025what.jpg" width="1000" height="458" loading="lazy" alt="Eight similarity matrices over the integers 0 to 999: six from language models (GPT-4o, Llama-3.1-8B, Claude-3.5-Sonnet, DeepSeek-V3, Llama-3.1-70B, Mixtral-8x22B) and two reference patterns, Levenshtein edit distance and log-linear numerical distance.">
         <figcaption>Similarity judgments over every pair of integers from 0 to 999 for six LLMs, beside two reference patterns: digit edit distance and distance on a log scale. The stripes are the string pattern showing through. Figure from <a href="https://arxiv.org/abs/2502.01540">What is a Number, That a Large Language Model May Know It?</a> (TMLR, 2026).</figcaption>
     </figure>
-    <div class="learnrow"><a class="learn" href="understanding-ai.html">More on studying AI systems</a></div>
+    <div class="learnrow"><a class="learn" href="/understanding-ai/">More on studying AI systems</a></div>
   </section>
 
   <section class="part" id="partners">
@@ -284,7 +303,7 @@
         <div class="prog" id="h-res">No messages yet.</div>
       </div>
     </div>
-    <div class="learnrow btnrow"><a class="learn" href="understanding-people.html">Understanding people</a><a class="learn" href="alignment.html">Shared representations</a><a class="learn" href="working-with-ai.html">Working with AI</a></div>
+    <div class="learnrow btnrow"><a class="learn" href="/understanding-people/">Understanding people</a><a class="learn" href="/alignment/">Shared representations</a><a class="learn" href="/working-with-ai/">Working with AI</a></div>
   </section>
 
   <section class="part" id="collectives">
@@ -307,7 +326,7 @@
         <div class="prog" id="s-res"></div>
       </div>
     </div>
-    <div class="learnrow"><a class="learn" href="thinking-together.html">More on human-AI collectives</a></div>
+    <div class="learnrow"><a class="learn" href="/thinking-together/">More on human-AI collectives</a></div>
   </section>
 
   <section class="recent">
@@ -317,39 +336,39 @@
       <div><span>2026</span><a href="https://arxiv.org/abs/2603.12229">Language Model Teams as Distributed Systems</a> (Mieczkowski et al.) is in press at PNAS.</div>
       <div><span>October 2026</span>Ilia is helping lead CogSci 2027, the annual conference of the Cognitive Science Society, as one of its five program chairs (Bilbao, Spain, July 28&ndash;31, 2027).</div>
     </div>
-    <div class="learnrow"><a class="learn" href="news.html">All news</a></div>
+    <div class="learnrow"><a class="learn" href="/news/">All news</a></div>
   </section>
 
   <section class="papers" id="papers">
     <h2>Selected papers</h2>
     <div class="pgrid">
       <div>
-        <div class="prow"><img src="assets/web/titles/collins2024building.jpg" width="480" height="254" loading="lazy" alt=""><div><div class="t"><a href="https://www.nature.com/articles/s41562-024-01991-9">Building machines that learn and think with people</a></div><div class="v">Nature Human Behaviour, 2024</div></div></div>
-        <div class="prow"><img src="assets/web/titles/sucholutsky2023alignment.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2301.11990">Alignment with human representations supports robust few-shot learning</a></div><div class="v">NeurIPS 2023, spotlight</div></div></div>
-        <div class="prow"><img src="assets/web/titles/marjieh2025what.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2502.01540">What is a Number, That a Large Language Model May Know It?</a></div><div class="v">Transactions on Machine Learning Research, 2026</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/collins2024building.jpg" width="480" height="254" loading="lazy" alt=""><div><div class="t"><a href="https://www.nature.com/articles/s41562-024-01991-9">Building machines that learn and think with people</a></div><div class="v">Nature Human Behaviour, 2024</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/sucholutsky2023alignment.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2301.11990">Alignment with human representations supports robust few-shot learning</a></div><div class="v">NeurIPS 2023, spotlight</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/marjieh2025what.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2502.01540">What is a Number, That a Large Language Model May Know It?</a></div><div class="v">Transactions on Machine Learning Research, 2026</div></div></div>
       </div>
       <div>
-        <div class="prow"><img src="assets/web/titles/mieczkowski2026language.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2603.12229">Language Model Teams as Distributed Systems</a></div><div class="v">PNAS (in press), 2026</div></div></div>
-        <div class="prow"><img src="assets/web/titles/sucholutsky2025getting.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://openreview.net/forum?id=Hiq7lUh4Yn">Getting aligned on representational alignment</a></div><div class="v">Transactions on Machine Learning Research, 2025</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/mieczkowski2026language.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2603.12229">Language Model Teams as Distributed Systems</a></div><div class="v">PNAS (in press), 2026</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/sucholutsky2025getting.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://openreview.net/forum?id=Hiq7lUh4Yn">Getting aligned on representational alignment</a></div><div class="v">Transactions on Machine Learning Research, 2025</div></div></div>
       </div>
     </div>
-    <div class="learnrow"><a class="learn" href="papers.html">All papers</a></div>
+    <div class="learnrow"><a class="learn" href="/publications/">All papers</a></div>
   </section>
 
   <section class="people" id="people">
     <h2>People</h2>
     <div class="pi">
-      <img src="assets/web/people/profile.jpeg" width="160" height="160" alt="Ilia Sucholutsky">
+      <img src="/assets/web/people/profile.jpeg" width="160" height="160" alt="Ilia Sucholutsky">
       <div>
         <p>Ilia Sucholutsky is an Assistant Professor of Computer Science at Purdue University, where he leads the AI Thought Partner Lab in building AI that thinks with people rather than instead of them. His lab develops AI cognitive scientists: systems that propose models of natural and artificial minds and choose the experiments that test them. He is one of five program chairs of CogSci 2027, an Action Editor for TMLR, and co-PI on the DARPA In the Moment program on algorithmic trust. Before Purdue, he was a Faculty Fellow at NYU and a postdoc at Princeton.</p>
         <p>Ilia teaches CS 59200, AI Thought Partners (Fall 2026), and CS 587, Deep Learning (Spring 2027).</p>
-        <div class="btnrow"><a class="learn" href="cv.html">CV</a><a class="learn" href="teaching.html">Teaching</a><a class="learn" href="https://scholar.google.ca/citations?user=6MfHyuMAAAAJ&amp;hl=en">Google Scholar</a></div>
+        <div class="btnrow"><a class="learn" href="/cv/">CV</a><a class="learn" href="/teaching/">Teaching</a><a class="learn" href="https://scholar.google.ca/citations?user=6MfHyuMAAAAJ&amp;hl=en">Google Scholar</a></div>
       </div>
     </div>
     <div>
       <p class="grp"><b>Purdue</b> Ilia Sucholutsky, Mihir Upadhyay, Uma Kulkarni, Yinqi (Bill) Sun, Xiao Hu, Abel Gurung, Amir Tahmasbi.</p>
       <p class="grp"><b>New York</b> Sevan Harootonian, Divya Srinivasan.</p>
-      <div class="learnrow"><a class="learn" href="people.html">All people</a></div>
+      <div class="learnrow"><a class="learn" href="/people/">All people</a></div>
     </div>
   </section>
 
@@ -357,13 +376,13 @@
     <div>
       <h2>Join</h2>
       <p>Prospective PhD students apply through Purdue Computer Science and name the lab and Ilia Sucholutsky in their statement, with a paragraph on the question they want to work on. We look for evidence of independent research thinking; a background in cognitive science or behavioural experiments helps but is not required. Purdue undergraduates and master's students can join a running study for a semester.</p>
-      <a class="cta" href="join.html">How to apply</a>
+      <a class="cta" href="/join/">How to apply</a>
       <p class="contact">Questions to Ilia Sucholutsky, Department of Computer Science, Purdue University, <a href="mailto:isucholu@purdue.edu">isucholu@purdue.edu</a>.</p>
     </div>
   </section>
 
   <footer>
-    <nav class="site" aria-label="Site"><div><b>Research</b><a href="understanding-ai.html">Studying AI systems</a><a href="understanding-people.html">Understanding people</a><a href="alignment.html">Shared representations</a><a href="working-with-ai.html">Working with AI</a><a href="thinking-together.html">Human-AI collectives</a></div><div><b>Lab</b><a href="index.html" aria-current="page">Home</a><a href="papers.html">Papers</a><a href="people.html">People</a><a href="news.html">News</a><a href="join.html">Join</a></div><div><b>Ilia Sucholutsky</b><a href="teaching.html">Teaching</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></div></nav>
+    <nav class="site" aria-label="Site"><div><b>Research</b><a href="/understanding-ai/">Studying AI systems</a><a href="/understanding-people/">Understanding people</a><a href="/alignment/">Shared representations</a><a href="/working-with-ai/">Working with AI</a><a href="/thinking-together/">Human-AI collectives</a></div><div><b>Lab</b><a href="/" aria-current="page">Home</a><a href="/publications/">Papers</a><a href="/people/">People</a><a href="/news/">News</a><a href="/join/">Join</a></div><div><b>Ilia Sucholutsky</b><a href="/teaching/">Teaching</a><a href="/cv/">CV</a><a href="/contact/">Contact</a></div></nav>
     <div class="addr">AI Thought Partner Lab, Department of Computer Science, Purdue University, West Lafayette, Indiana</div>
   </footer>
 </div>
@@ -437,4 +456,4 @@ const NV=()=>{const h=getComputedStyle(document.documentElement).getPropertyValu
   reset();
 })();
 
-</script>
+</script>{% endraw %}

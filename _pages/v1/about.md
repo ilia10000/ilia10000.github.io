@@ -1,15 +1,14 @@
 ---
-permalink: /
+permalink: /v1/
 title: "AI Thought Partner Lab"
 excerpt: "Building AI that learns and thinks with people"
 author_profile: false
 hide_title: true
-redirect_from:
-  - /about/
-  - /about.html
+sitemap: false
+robots: noindex
 ---
 
-<div class="aitp-beta-banner" style="margin:-1.111em -1.111em 1.111em -1.111em;padding:0.7em 1.2em;background:rgba(177,58,43,0.08);border:1px solid #d9cfb9;font-size:0.9em;color:#16181d;text-align:center;"><span class="aitp-beta-banner__tag" style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:0.8em;letter-spacing:0.14em;text-transform:uppercase;color:#842519;margin-right:0.6em;">Beta</span> We are building a new homepage. It is still in beta, but you can <a href="/v2/" style="color:#842519;font-weight:600;">check it out here &rarr;</a></div>
+<div class="aitp-beta-banner" style="margin:-1.111em -1.111em 1.111em -1.111em;padding:0.7em 1.2em;background:rgba(177,58,43,0.08);border:1px solid #d9cfb9;font-size:0.9em;color:#16181d;text-align:center;">This is the previous version of the lab homepage. <a href="/" style="color:#842519;font-weight:600;">Go to the current site &rarr;</a></div>
 
 <section class="aitp-hero" style="margin-top:0;">
   <span class="aitp-hero__eyebrow">AITP Lab &middot; NYU CDS &middot; Purdue CS (Aug 2026)</span>

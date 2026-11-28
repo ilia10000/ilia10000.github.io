@@ -1,8 +1,10 @@
 ---
 layout: archive
 title: "Publications"
-permalink: /publications/
+permalink: /v1/publications/
 author_profile: false
+sitemap: false
+robots: noindex
 ---
 
 You can also find our articles on <u><a href="https://scholar.google.ca/citations?user=6MfHyuMAAAAJ&hl=en">Google Scholar</a>.</u>

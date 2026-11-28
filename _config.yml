@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "AITP Lab"
 title_separator          : "-"
 name                     : &name "AITP Lab"
-description              : &description "AI Thought Partner Lab — building AI that learns and thinks with people. Led by Ilia Sucholutsky (NYU CDS; incoming Purdue CS)."
+description              : &description "AI Thought Partner Lab at Purdue Computer Science, directed by Ilia Sucholutsky: AI that thinks with people rather than instead of them."
 url                      : https://ilia10000.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "ilia10000.github.io"
@@ -82,8 +82,8 @@ analytics:
 author:
   name             : "Ilia Sucholutsky"
   avatar           : "people/profile.jpeg"
-  bio              : "Faculty Fellow / Assistant Professor, NYU CDS. Incoming Assistant Professor, Purdue CS (Aug 2026)."
-  location         : "New York, NY (Purdue CS, West Lafayette IN from Aug 2026)"
+  bio              : "Assistant Professor of Computer Science, Purdue University."
+  location         : "West Lafayette, IN"
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.ca/citations?user=6MfHyuMAAAAJ&hl=en"
@@ -245,11 +245,12 @@ defaults:
       layout: talk
       author_profile: false
       share: false
-  # v2/ redesign preview: static HTML (no front matter), kept out of sitemap.xml
+  # _pages/v1/: the previous homepage and pages, kept as an unlisted fallback at /v1/
   - scope:
-      path: "v2"
+      path: "_pages/v1"
     values:
       sitemap: false
+      robots: noindex
 
 # Sass/SCSS
 sass:

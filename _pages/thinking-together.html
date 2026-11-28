@@ -1,9 +1,26 @@
-<!doctype html>
+---
+permalink: /thinking-together/
+layout: null
+title: "Human-AI collectives | AI Thought Partner Lab"
+redirect_from:
+  - /v2/thinking-together.html
+---
+{% raw %}<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human-AI collectives</title>
+<title>Human-AI collectives | AI Thought Partner Lab</title>
+<meta name="description" content="An AI partner that helps one person may not improve a team or a population. We study how to design safe and effective human-AI collectives.">
+<link rel="canonical" href="https://ilia10000.github.io/thinking-together/">
+<meta property="og:site_name" content="AI Thought Partner Lab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Human-AI collectives | AI Thought Partner Lab">
+<meta property="og:description" content="An AI partner that helps one person may not improve a team or a population. We study how to design safe and effective human-AI collectives.">
+<meta property="og:url" content="https://ilia10000.github.io/thinking-together/">
+<meta property="og:image" content="https://ilia10000.github.io/assets/web/thought_partners.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sucholutsky">
+<meta name="turbo-visit-control" content="reload">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
   :root{
@@ -188,25 +205,25 @@
 <div class="page">
 
   <header class="mast">
-    <a class="name" href="index.html">AI Thought Partner Lab <span>Purdue Computer Science</span></a>
+    <a class="name" href="/">AI Thought Partner Lab <span>Purdue Computer Science</span></a>
     <nav class="nav" aria-label="Main">
       <div class="dd"><button type="button" class="ddb cur" aria-expanded="false" aria-controls="menu-research">Research</button>
         <div class="menu" id="menu-research">
-          <a href="understanding-ai.html">Studying AI systems</a>
+          <a href="/understanding-ai/">Studying AI systems</a>
           <span class="mh">AI thought partners</span>
-          <a class="sub" href="understanding-people.html">Understanding people</a>
-          <a class="sub" href="alignment.html">Foundations: shared representations and few-shot learning</a>
-          <a class="sub" href="working-with-ai.html">Working with AI</a>
-          <a href="thinking-together.html" aria-current="page">Human-AI collectives</a>
+          <a class="sub" href="/understanding-people/">Understanding people</a>
+          <a class="sub" href="/alignment/">Foundations: shared representations and few-shot learning</a>
+          <a class="sub" href="/working-with-ai/">Working with AI</a>
+          <a href="/thinking-together/" aria-current="page">Human-AI collectives</a>
         </div>
       </div>
-      <a href="papers.html">Papers</a>
-      <a href="people.html">People</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="news.html">News</a>
-      <a href="cv.html">CV</a>
-      <a href="contact.html">Contact</a>
-      <a href="join.html">Join</a>
+      <a href="/publications/">Papers</a>
+      <a href="/people/">People</a>
+      <a href="/teaching/">Teaching</a>
+      <a href="/news/">News</a>
+      <a href="/cv/">CV</a>
+      <a href="/contact/">Contact</a>
+      <a href="/join/">Join</a>
     </nav>
   </header>
 <script>document.querySelectorAll('.ddb').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o);}));document.addEventListener('click',e=>{document.querySelectorAll('.dd.open').forEach(d=>{if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false');}});});</script>
@@ -225,7 +242,7 @@
         <div class="src"><a href="https://arxiv.org/abs/2603.12229">Language Model Teams as Distributed Systems</a>, PNAS (in press). <a href="https://arxiv.org/abs/2605.06320">Improving the Efficiency of Language Agent Teams with Adaptive Task Graphs</a>, NeurIPS 2026.</div>
       </div>
       <figure>
-        <img src="assets/web/figs/mieczkowski2026language.jpg" width="1000" height="368" loading="lazy" alt="Three line charts of speedup against number of teammates, one to five, for coding tasks that are highly parallel, mixed, and highly serial, with lines for Claude Sonnet 4.6, Gemini 3 Flash and GPT-5.2 and a dashed Amdahl bound.">
+        <img src="/assets/web/figs/mieczkowski2026language.jpg" width="1000" height="368" loading="lazy" alt="Three line charts of speedup against number of teammates, one to five, for coding tasks that are highly parallel, mixed, and highly serial, with lines for Claude Sonnet 4.6, Gemini 3 Flash and GPT-5.2 and a dashed Amdahl bound.">
         <figcaption>Speedup against team size for teams of one to five LLM agents on coding tasks that are highly parallel, mixed, or highly serial, beside the bound from Amdahl's law. Most teams fall short of the bound. Figure from <a href="https://arxiv.org/abs/2603.12229">Language Model Teams as Distributed Systems</a> (PNAS, in press).</figcaption>
       </figure>
     </div>
@@ -247,7 +264,7 @@
         <div class="src"><a href="https://royalsocietypublishing.org/doi/10.1098/rsta.2025.0149">Revisiting Rogers' Paradox in the Context of Human-AI Interaction</a>, Philosophical Transactions of the Royal Society A, 2026.</div>
       </div>
       <figure>
-        <img src="assets/web/figs/collins2026revisiting.jpg" width="1000" height="368" loading="lazy" alt="Three panels of people and globes: individual learning from the world, social learning from others, and a mixed population; arrows show who learns from whom.">
+        <img src="/assets/web/figs/collins2026revisiting.jpg" width="1000" height="368" loading="lazy" alt="Three panels of people and globes: individual learning from the world, social learning from others, and a mixed population; arrows show who learns from whom.">
         <figcaption>The learning regimes behind Rogers' paradox: everyone learns from a changing world individually, everyone copies others, or the two mix. The paper adds an AI that learns from the whole population and can be copied for free. Figure from <a href="https://royalsocietypublishing.org/doi/10.1098/rsta.2025.0149">Revisiting Rogers' Paradox in the Context of Human-AI Interaction</a>, 2026.</figcaption>
       </figure>
     </div>
@@ -299,7 +316,7 @@
         <div class="src"><a href="https://arxiv.org/abs/2602.10001">Human-AI Synergy Supports Collective Creative Search</a>, CogSci 2026. <a href="https://doi.org/10.1038/s43588-025-00848-z">Using large language models to advance the cognitive science of collectives</a>, Nature Computational Science, 2025.</div>
       </div>
       <figure>
-        <img src="assets/web/collectives.jpg" width="1000" height="365" loading="lazy" alt="Three panels: axes of complexity for collectives; five roles a language model can play in a collective (participant, environment, analyst, interviewer, facilitator); a network integrating the axes.">
+        <img src="/assets/web/collectives.jpg" width="1000" height="365" loading="lazy" alt="Three panels: axes of complexity for collectives; five roles a language model can play in a collective (participant, environment, analyst, interviewer, facilitator); a network integrating the axes.">
         <figcaption>Five roles a language model can play in a study of a group: participant, environment, analyst, interviewer, facilitator. Figure from <a href="https://doi.org/10.1038/s43588-025-00848-z">Using Large Language Models to Advance the Cognitive Science of Collectives</a>, 2025.</figcaption>
       </figure>
     </div>
@@ -341,7 +358,7 @@
     <h2>A chain of reproductions drifts toward what the reproducer expects.</h2>
     <p class="intro">Pass a message down a chain of people and it drifts until it settles on whatever the people in the chain expect. Where it settles is set by the expectations shared along the chain, which makes the end point a property of the chain rather than of any one member. Cognitive scientists use this drift on purpose to read out shared expectations, and we showed that a diffusion model generating an image runs the same kind of chain step by step. Here you play six rounds with a pattern of dots and watch your copies drift.</p>
     <figure class="stack">
-      <img src="assets/web/figs/marjieh2023analyzing.jpg" width="1000" height="153" loading="lazy" alt="Six panels joined by arrows: points scattered across a square move, panel by panel, into three tight clusters at the corners of a triangle.">
+      <img src="/assets/web/figs/marjieh2023analyzing.jpg" width="1000" height="153" loading="lazy" alt="Six panels joined by arrows: points scattered across a square move, panel by panel, into three tight clusters at the corners of a triangle.">
       <figcaption>A chain of reconstructions: points scattered over the square move, step by step, toward the three clusters the reconstructor expects. Figure from <a href="https://arxiv.org/abs/2209.14821">Analyzing Diffusion as Serial Reproduction</a>, ICML 2023.</figcaption>
     </figure>
 
@@ -379,7 +396,7 @@
         <div class="src"><a href="https://arxiv.org/abs/2503.13577">When should we orchestrate multiple agents?</a>, 2025.</div>
       </div>
       <figure style="max-width:504px">
-        <img src="assets/web/figs/bhatt2025orchestrate.jpg" width="504" height="226" loading="lazy" alt="Three heat maps, each with four agents as rows and three input regions as columns, shaded by the probability that the agent is correct in that region: approximately invariant, dominant, and varying.">
+        <img src="/assets/web/figs/bhatt2025orchestrate.jpg" width="504" height="226" loading="lazy" alt="Three heat maps, each with four agents as rows and three input regions as columns, shaded by the probability that the agent is correct in that region: approximately invariant, dominant, and varying.">
         <figcaption>Three agent profiles used in the paper: four agents, three input regions, shaded by how often each agent is correct in each region. Routing is pointless in the approximately invariant profile (left), reduces to picking the top row in the dominant profile (middle), and pays in the varying profile (right). Figure from <a href="https://arxiv.org/abs/2503.13577">When should we orchestrate multiple agents?</a>, 2025.</figcaption>
       </figure>
     </div>
@@ -417,29 +434,29 @@
 
   <section class="related" id="related">
     <h2>Related stories</h2>
-    <p>Every collective here is built from pairs, and <a href="working-with-ai.html">working with AI</a> measures what an AI partner's help does to one person. <a href="understanding-ai.html">Studying AI systems</a> measures the failures of single models that teams of agents inherit, and <a href="alignment.html">shared representations</a> asks what a whole population shares, which is what a reproduction chain settles on and what an AI trained on everyone inherits.</p>
+    <p>Every collective here is built from pairs, and <a href="/working-with-ai/">working with AI</a> measures what an AI partner's help does to one person. <a href="/understanding-ai/">Studying AI systems</a> measures the failures of single models that teams of agents inherit, and <a href="/alignment/">shared representations</a> asks what a whole population shares, which is what a reproduction chain settles on and what an AI trained on everyone inherits.</p>
   </section>
 
   <section class="papers" id="papers">
     <h2>Papers on this page</h2>
     <div class="pgrid">
       <div>
-        <div class="prow"><img src="assets/web/titles/collins2026revisiting.jpg" width="480" height="271" loading="lazy" alt=""><div><div class="t"><a href="https://royalsocietypublishing.org/doi/10.1098/rsta.2025.0149">Revisiting Rogers' Paradox in the Context of Human-AI Interaction</a></div><div class="v">Philosophical Transactions of the Royal Society A, 2026</div></div></div>
-        <div class="prow"><img src="assets/web/titles/li2026humanai.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2602.10001">Human-AI Synergy Supports Collective Creative Search</a></div><div class="v">CogSci, 2026</div></div></div>
-        <div class="prow"><img src="assets/web/titles/sucholutsky2025using.jpg" width="480" height="254" loading="lazy" alt=""><div><div class="t"><a href="https://doi.org/10.1038/s43588-025-00848-z">Using Large Language Models to Advance the Cognitive Science of Collectives</a></div><div class="v">Nature Computational Science, 2025</div></div></div>
-        <div class="prow"><img src="assets/web/titles/mieczkowski2026language.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2603.12229">Language Model Teams as Distributed Systems</a></div><div class="v">PNAS (in press), 2026</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/collins2026revisiting.jpg" width="480" height="271" loading="lazy" alt=""><div><div class="t"><a href="https://royalsocietypublishing.org/doi/10.1098/rsta.2025.0149">Revisiting Rogers' Paradox in the Context of Human-AI Interaction</a></div><div class="v">Philosophical Transactions of the Royal Society A, 2026</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/li2026humanai.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2602.10001">Human-AI Synergy Supports Collective Creative Search</a></div><div class="v">CogSci, 2026</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/sucholutsky2025using.jpg" width="480" height="254" loading="lazy" alt=""><div><div class="t"><a href="https://doi.org/10.1038/s43588-025-00848-z">Using Large Language Models to Advance the Cognitive Science of Collectives</a></div><div class="v">Nature Computational Science, 2025</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/mieczkowski2026language.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2603.12229">Language Model Teams as Distributed Systems</a></div><div class="v">PNAS (in press), 2026</div></div></div>
       </div>
       <div>
-        <div class="prow"><img src="assets/web/titles/mieczkowski2026efficient.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2605.06320">Improving the Efficiency of Language Agent Teams with Adaptive Task Graphs</a></div><div class="v">NeurIPS, 2026</div></div></div>
-        <div class="prow"><img src="assets/web/titles/robinson2026persuasion.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2602.21262">Under the Influence: Evaluating and Improving LLM Vigilance in Agentic Tasks</a></div><div class="v">arXiv, 2026</div></div></div>
-        <div class="prow"><img src="assets/web/titles/marjieh2023analyzing.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2209.14821">Analyzing Diffusion as Serial Reproduction</a></div><div class="v">ICML, 2023</div></div></div>
-        <div class="prow"><img src="assets/web/titles/bhatt2025orchestrate.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2503.13577">When Should We Orchestrate Multiple Agents?</a></div><div class="v">arXiv, 2025</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/mieczkowski2026efficient.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2605.06320">Improving the Efficiency of Language Agent Teams with Adaptive Task Graphs</a></div><div class="v">NeurIPS, 2026</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/robinson2026persuasion.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2602.21262">Under the Influence: Evaluating and Improving LLM Vigilance in Agentic Tasks</a></div><div class="v">arXiv, 2026</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/marjieh2023analyzing.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2209.14821">Analyzing Diffusion as Serial Reproduction</a></div><div class="v">ICML, 2023</div></div></div>
+        <div class="prow"><img src="/assets/web/titles/bhatt2025orchestrate.jpg" width="480" height="248" loading="lazy" alt=""><div><div class="t"><a href="https://arxiv.org/abs/2503.13577">When Should We Orchestrate Multiple Agents?</a></div><div class="v">arXiv, 2025</div></div></div>
       </div>
     </div>
   </section>
 
   <footer>
-    <nav class="site" aria-label="Site"><div><b>Research</b><a href="understanding-ai.html">Studying AI systems</a><a href="understanding-people.html">Understanding people</a><a href="alignment.html">Shared representations</a><a href="working-with-ai.html">Working with AI</a><a href="thinking-together.html" aria-current="page">Human-AI collectives</a></div><div><b>Lab</b><a href="index.html">Home</a><a href="papers.html">Papers</a><a href="people.html">People</a><a href="news.html">News</a><a href="join.html">Join</a></div><div><b>Ilia Sucholutsky</b><a href="teaching.html">Teaching</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></div></nav>
+    <nav class="site" aria-label="Site"><div><b>Research</b><a href="/understanding-ai/">Studying AI systems</a><a href="/understanding-people/">Understanding people</a><a href="/alignment/">Shared representations</a><a href="/working-with-ai/">Working with AI</a><a href="/thinking-together/" aria-current="page">Human-AI collectives</a></div><div><b>Lab</b><a href="/">Home</a><a href="/publications/">Papers</a><a href="/people/">People</a><a href="/news/">News</a><a href="/join/">Join</a></div><div><b>Ilia Sucholutsky</b><a href="/teaching/">Teaching</a><a href="/cv/">CV</a><a href="/contact/">Contact</a></div></nav>
     <div class="addr">AI Thought Partner Lab, Department of Computer Science, Purdue University, West Lafayette, Indiana</div>
   </footer>
 </div>
@@ -682,4 +699,4 @@ function reveal(id){document.querySelectorAll('#'+id+' details.more').forEach(d=
     redraws.push(draw);let touched=false;ids.forEach(i=>I[i].addEventListener('input',()=>{draw();if(!touched){touched=true;reveal('orchestrate');}}));draw();
   })();
 })();
-</script>
+</script>{% endraw %}
