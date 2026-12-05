@@ -70,7 +70,7 @@ robots: noindex
   <div class="cv-card">
     <h3>PDF snapshot</h3>
     <p>For sharing or printing. May lag the Google Doc by a few weeks.</p>
-    <p><a href="{{ base_path }}/files/Sucholutsky_CV.pdf">Download the PDF →</a></p>
+    <p><a href="https://docs.google.com/document/d/1zidrssc8bdr2Rw2tS6rxzxumWVZ_axb8DPbh7cu65aQ/export?format=pdf">Download the PDF →</a></p>
   </div>
 </div>
 
@@ -78,7 +78,7 @@ robots: noindex
 
 <ul class="cv-quicklinks">
   <li><a href="{{ base_path }}/research/">Six research thrusts</a></li>
-  <li><a href="{{ base_path }}/publications/">All publications</a></li>
+  <li><a href="{{ base_path }}/papers/">All publications</a></li>
   <li><a href="https://scholar.google.ca/citations?user=6MfHyuMAAAAJ&hl=en">Google Scholar</a></li>
   <li><a href="{{ base_path }}/people/">People in the lab</a></li>
   <li><a href="{{ base_path }}/contact/">How to reach the lab</a></li>

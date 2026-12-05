@@ -1,4 +1,6 @@
 ---
+redirect_to: /working-with-ai/
+sitemap: false
 title: "Safe and trustworthy thought partners"
 excerpt: "How human-AI partnership breaks, and how to build AI that resists those failure modes."
 collection: portfolio

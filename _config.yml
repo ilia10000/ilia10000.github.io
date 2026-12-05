@@ -147,6 +147,13 @@ exclude:
   - tmp
   - vendor
   - images/people/_orig_backup
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - README.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
 keep_files:
   - .git
   - .svn
@@ -228,6 +235,8 @@ defaults:
       author_profile: false
       share: false
       comments: false
+      sitemap: false
+      robots: noindex
   # _portfolio
   - scope:
       path: ""

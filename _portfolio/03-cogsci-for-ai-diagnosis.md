@@ -1,4 +1,6 @@
 ---
+redirect_to: /understanding-ai/
+sitemap: false
 title: "Cognitive science for AI diagnosis"
 excerpt: "Using classical psychology paradigms as measurement tools for AI representation and behavior."
 collection: portfolio

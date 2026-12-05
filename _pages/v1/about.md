@@ -16,7 +16,7 @@ robots: noindex
   <p class="aitp-hero__tagline">We study humans and machines in mutually informative ways, and build AI thought partners: systems that learn and think with people rather than instead of them.</p>
   <div class="aitp-hero__ctas">
     <a class="aitp-cta aitp-cta--primary" href="/research/">Research thrusts &rarr;</a>
-    <a class="aitp-cta aitp-cta--ghost" href="/publications/">Publications</a>
+    <a class="aitp-cta aitp-cta--ghost" href="/papers/">Publications</a>
     <a class="aitp-cta aitp-cta--ghost" href="/contact/">Contact</a>
   </div>
 </section>
@@ -120,7 +120,7 @@ The **AI Thought Partner Lab (AITP Lab)** works at three scales (individually, t
 </div>
 
 <div class="aitp-quicknav">
-  <a href="/publications/">All publications &rarr;</a>
+  <a href="/papers/">All publications &rarr;</a>
   <a href="https://scholar.google.ca/citations?user=6MfHyuMAAAAJ&amp;hl=en">Google Scholar</a>
   <a href="https://github.com/ilia10000">GitHub</a>
 </div>

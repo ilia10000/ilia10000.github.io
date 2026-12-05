@@ -1,0 +1,42 @@
+# AI Thought Partner Lab (AITP Lab)
+
+> The AI Thought Partner Lab at Purdue Computer Science builds AI that thinks with people rather than instead of them. It is directed by Ilia Sucholutsky, a computer scientist and cognitive scientist at Purdue University who studies AI thought partners: AI systems that think with people rather than instead of them.
+
+The lab asks what a system must understand about individuals, pairs, and groups to be a good partner, using a combination of theory, simulation, and large-scale human-AI studies. A thought partner is a system that thinks with you rather than for you: it has a model of you, you can understand it, and the two of you share a model of the world. The lab is part of the Department of Computer Science at Purdue University in West Lafayette, Indiana.
+
+## Person
+
+- [Ilia Sucholutsky](https://aitplab.org/cv/): Assistant Professor of Computer Science at Purdue University (since August 2026), director of the AI Thought Partner Lab. Previously a Faculty Fellow at the NYU Center for Data Science and a postdoc at Princeton University; PhD in Statistics from the University of Waterloo.
+- [People](https://aitplab.org/people/): students, postdocs, and staff in the lab.
+
+## Research
+
+The research program is told as five stories, each defined by its object of study.
+
+- [Understanding people](https://aitplab.org/understanding-people/): the person. An AI partner needs an accurate model of the person, and people do not represent, perceive, choose or judge the way idealised agents do.
+- [Studying AI systems](https://aitplab.org/understanding-ai/): the model. We study AI systems with the tasks cognitive science built for people, so that the people who oversee them know where they fail.
+- [Shared representations and few-shot learning](https://aitplab.org/alignment/): the shared representation. Representational alignment, how much two minds agree about what is similar to what, sets how little has to be said for one to teach the other.
+- [Working with AI](https://aitplab.org/working-with-ai/): the pair. Whether AI help leaves a person more capable, how they take its advice, and what it costs them depend on the person and the AI together.
+- [Human-AI collectives](https://aitplab.org/thinking-together/): the group. An AI partner that helps one person may not improve a team or a population.
+
+## Key papers
+
+- [Building machines that learn and think with people](https://www.nature.com/articles/s41562-024-01991-9): Collins, Sucholutsky, Bhatt, et al., Nature Human Behaviour, 2024. The paper that sets out the idea of AI thought partners.
+- [Getting aligned on representational alignment](https://arxiv.org/abs/2310.13018): Sucholutsky, Muttenthaler, et al., Transactions on Machine Learning Research, 2025.
+- [Alignment with human representations supports robust few-shot learning](https://proceedings.neurips.cc/paper_files/paper/2023/hash/e8ddc03b001d4c4b44b29bc1167e7fdd-Abstract-Conference.html): Sucholutsky and Griffiths, NeurIPS, 2023.
+- ['Less Than One'-Shot Learning: Learning N Classes From M < N Samples](https://ojs.aaai.org/index.php/AAAI/article/view/17171): Sucholutsky and Schonlau, AAAI, 2021.
+- [Identifying, Evaluating, and Mitigating Risks of AI Thought Partnerships](https://dl.acm.org/doi/10.1145/3803024): Oktar, Collins, et al., ACM AI Letters, 2026.
+- [Revisiting Rogers' Paradox in the Context of Human-AI Interaction](https://royalsocietypublishing.org/doi/10.1098/rsta.2025.0149): Collins, Bhatt, and Sucholutsky, Philosophical Transactions of the Royal Society A, 2026.
+- [Using LLMs to advance the cognitive science of collectives](https://www.nature.com/articles/s43588-025-00848-z): Sucholutsky, Collins, Jacoby, et al., Nature Computational Science, 2025.
+- [Mind your step (by step): Chain-of-thought can reduce performance on tasks where thinking makes humans worse](https://arxiv.org/abs/2410.21333): Liu et al., ICML, 2025.
+- [Large language models assume people are more rational than we really are](https://arxiv.org/abs/2406.17055): Liu et al., ICLR, 2025.
+- [Failing to Falsify: Evaluating and Mitigating Confirmation Bias in Language Models](https://arxiv.org/abs/2604.02485): Jhaveri et al., NeurIPS, 2026.
+- [Automated Discovery of Psychological Representations using Language Model Agents](https://escholarship.org/uc/item/58x1x8qz): Braga et al., CogSci, 2026.
+- [All papers](https://aitplab.org/papers/): every published or arXiv-posted paper, newest first.
+
+## Contact
+
+- [Contact](https://aitplab.org/contact/): how to reach Ilia Sucholutsky and the lab.
+- [Join the lab](https://aitplab.org/join/): PhD admissions, visiting researchers, and Purdue students.
+- [Teaching](https://aitplab.org/teaching/): courses taught at Purdue.
+- [News](https://aitplab.org/news/): papers, appointments, and events.

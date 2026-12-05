@@ -1,4 +1,6 @@
 ---
+redirect_to: /alignment/
+sitemap: false
 title: "Data-efficient learning (LO-shot)"
 excerpt: "How few examples does it take to learn, for machines and for people?"
 collection: portfolio
