@@ -1,4 +1,6 @@
 ---
+redirect_to: /working-with-ai/
+sitemap: false
 title: "Applied thought partnership"
 excerpt: "Where the AITP framework lands in the world: education, music, math, and robotics."
 collection: portfolio

@@ -1,4 +1,6 @@
 ---
+redirect_to: /alignment/
+sitemap: false
 title: "Alignment between human and AI minds"
 excerpt: "How human and AI minds come to share structure, and how to measure, teach, and improve that alignment."
 collection: portfolio

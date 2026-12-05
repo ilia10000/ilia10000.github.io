@@ -1,4 +1,6 @@
 ---
+redirect_to: /thinking-together/
+sitemap: false
 title: "Collective intelligence"
 excerpt: "What happens when humans and AIs interact in groups, as teams, networks, or populations."
 collection: portfolio
