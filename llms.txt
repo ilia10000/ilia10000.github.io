@@ -11,6 +11,8 @@ The lab asks what a system must understand about individuals, pairs, and groups 
 
 ## Research
 
+- [AI thought partners](https://aitplab.org/thought-partners/): what an AI thought partner is, the three properties it needs, where the idea comes from, risks, key papers and common questions.
+
 The research program is told as five stories, each defined by its object of study.
 
 - [Understanding people](https://aitplab.org/understanding-people/): the person. An AI partner needs an accurate model of the person, and people do not represent, perceive, choose or judge the way idealised agents do.
