@@ -307,6 +307,13 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
           }
         }
         line(x(bottomValue),bottom,w-16,y(rightValue),{opacity:.9,'stroke-dasharray':'5 4','stroke-width':1.5});
+        // Averages across models: where the typical model lands with people (vertical) and with its peers (horizontal).
+        const avgX=x(people), avgY=y(peers);
+        line(avgX,32,avgX,bottom,{opacity:.75,'stroke-dasharray':'1 4','stroke-width':1.5});
+        line(left,avgY,w-16,avgY,{opacity:.75,'stroke-dasharray':'1 4','stroke-width':1.5});
+        tick(avgX+5,bottom-8,'Average with people '+fmt(people),'start');
+        tick(w-18,avgY-6,'Average with peers '+fmt(peers),'end');
+        draw(guide,'circle',{cx:avgX,cy:avgY,r:5,fill:'none',stroke:'currentColor','stroke-width':1.5,'aria-label':'Average model'});
         for(const p of visible) Object.assign(p,{x:x(p.human),y:y(p.consensus)});
       }
       for(const p of visible){
