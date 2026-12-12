@@ -186,7 +186,7 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
     const short = a => a.name.replace(/^Gemini (\S+) Flash$/,'Flash $1')
       .replace(/^Gemini (\S+) Pro Preview$/,'Pro $1').replace(/^Gemini 4 |^Claude |^GPT[ -]6\.\d /,'');
     const fmt = n => n.toFixed(2);
-    $('#map-finding').textContent = 'Across six senses, models agreed '+(peers>people?'more':'less')+
+    $('#map-finding').textContent = 'Across shared domains, battery models agreed '+(peers>people?'more':'less')+
       ' with each other (ρ = '+fmt(peers)+') than with people (ρ = '+fmt(people)+').';
     const bars = $('#bars');
     bars.style.setProperty('--ceiling',ceiling*100+'%');
@@ -201,7 +201,7 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
       ci.style.left=a.ci[0]*100+'%';
       ci.style.width=(a.ci[1]-a.ci[0])*100+'%';
       const value=add(bars,'span',a.agreement.toFixed(3));
-      value.title=track.title=name.title='95% CI '+a.ci.map(fmt).join('–');
+      value.title=track.title=name.title=a.coverage.filter(d=>d!=='number').length+' shared domains · 95% CI '+a.ci.map(fmt).join('–');
     }
     const ticks=add(bars,'div');
     ticks.className='ticks';
@@ -209,19 +209,14 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
     $('#ceiling').textContent='Human ceiling '+fmt(ceiling)+' (pitch and consonants only). ';
     add($('#ceiling'),'span','* Paper models.').style.whiteSpace='nowrap';
     for(const family of new Set(agents.map(a=>a.family))) {
-      add($('#families'),'span','● '+family).style.color=colors[family];
+      add($('#families'),'span',(family==='People'?'★ ':'● ')+family).style.color=colors[family];
     }
-    const caption=$('#map-caption'),svg=$('#scatter');
-    const notes={
-      a:'Above the dashed line, models agree more with their peers than with people.',
-      b:'Closer to the centre means closer to people. Around the circle, a bigger gap between neighbours means they agree less.',
-      c:'Follow two branches to their first meeting. A shorter distance means more similar rankings.'
-    };
+    const caption=$('#map-hint'),svg=$('#scatter');
+    $('#map-caption').textContent='Nearby points tend to rank pairs similarly. Metric MDS distances are approximate. Their rank correlation with the original distances is ρ = '+data.smacof.rank.toFixed(3)+'.';
     const hint='Select a label to update the radar and leaderboard.';
-    let view='a';
     const points=agents.map((a,i)=>({
       a,i,model:models.find(m=>m.name===a.model),human:data.matrix[i][0],
-      consensus:data.matrix[i].slice(1).reduce((sum,v,j)=>sum+(j+1===i?0:v),0)/(agents.length-2)
+      consensus:data.cohort.reduce((sum,j)=>sum+(j===i?0:data.matrix[i][j]),0)/(data.cohort.length-Number(data.cohort.includes(i)))
     }));
     function draw(parent,tag,attrs,text) {
       const el=document.createElementNS(svg.namespaceURI,tag);
@@ -240,97 +235,32 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
     function layout() {
       const w=svg.clientWidth;
       if(!w) return;
-      $('#families').firstElementChild.hidden=view==='a';
-      const tree=view==='c',radial=view==='b';
-      const h=tree?28*agents.length+52:radial?Math.min(w+16,430):410;
+      const h=Math.min(390,Math.max(320,w));
       svg.setAttribute('height',h);
-      svg.setAttribute('aria-label',document.querySelector('#views [aria-pressed=true]').textContent);
       svg.replaceChildren();
-      $('#view-help').textContent=notes[view];
       caption.textContent=hint;
-      const guide=draw(svg,'g',{class:'guide'});
       const links=draw(svg,'g',{'pointer-events':'none'});
-      const line=(x1,y1,x2,y2,attrs={})=>draw(guide,'line',{x1,y1,x2,y2,stroke:'var(--ink-3)',opacity:.23,...attrs});
-      const tick=(x,y,t,anchor='middle')=>draw(guide,'text',{x,y,'text-anchor':anchor},t);
-      const visible=view==='a'?points.slice(1):points;
       const boxes=[];
-      if(tree) {
-        const right=w-(w<440?122:181);
-        const max=Math.ceil(data.merges.at(-1)[2]*10)/10;
-        const x=d=>right-(right-14)*d/max;
-        for(let n=0;n<=max*10;n++){
-          const u=x(n/10);
-          line(u,5,u,h-50);
-          tick(u,h-31,(n/10).toFixed(1));
-        }
-        tick(14,h-7,'Distance at merge (1 − ρ)','start');
-        const nodes=points.map(p=>({x:right,y:16+28*data.order.indexOf(p.i)}));
-        points.forEach(p=>Object.assign(p,nodes[p.i]));
-        for(const [i,j,distance] of data.merges) {
-          const a=nodes[i],b=nodes[j],u=x(distance);
-          const path=draw(guide,'path',{d:`M${a.x} ${a.y}H${u}V${b.y}H${b.x}`,stroke:'var(--ink-2)',fill:'none','stroke-width':1.5});
-          draw(path,'title',{},'Merge distance '+distance.toFixed(5));
-          nodes.push({x:u,y:(a.y+b.y)/2});
-        }
-      } else if(radial) {
-        const cx=w/2,cy=h/2,scale=Math.min(h-40,w-36)/1.5;
-        Object.assign(points[0],{x:cx,y:cy});
-        for(const r of [.25,.5,.75]){
-          draw(guide,'circle',{cx,cy,r:r*scale,stroke:'var(--ink-3)',opacity:.45,fill:'none'});
-          tick(cx,cy-r*scale+4,fmt(1-r));
-          boxes.push([cx-19,cy-r*scale-9,cx+19,cy-r*scale+9]);
-        }
-        // Angular gaps are proportional to disagreement (1 − ρ) between circular neighbours, with a small floor so labels stay legible.
-        const order=data.circle, gaps=order.map((id,i)=>Math.max(.02,1-data.matrix[id][order[(i+1)%order.length]]));
-        const total=gaps.reduce((s,g)=>s+g,0), starts=[];
-        gaps.reduce((acc,g,i)=>(starts[i]=acc,acc+g),0);
-        order.forEach((id,i)=>{
-          const angle=2*Math.PI*starts[i]/total;
-          const r=(1-points[id].human)*scale;
-          Object.assign(points[id],{x:cx+r*Math.sin(angle),y:cy-r*Math.cos(angle)});
-        });
-      } else {
-        const left=40,bottom=h-49;
-        const lo=Math.floor(Math.min(...visible.map(p=>p.human))*10)/10;
-        const bottomValue=Math.floor(Math.min(...visible.map(p=>p.consensus))*10)/10;
-        const top=Math.ceil(Math.max(...visible.map(p=>p.consensus))*10)/10;
-        const rightValue=Math.ceil(Math.max(...visible.map(p=>p.human))*10)/10;
-        const x=v=>left+(w-left-16)*(v-lo)/(rightValue-lo);
-        const y=v=>bottom-(bottom-32)*(v-bottomValue)/(top-bottomValue);
-        tick(left,15,'Agreement with peers (ρ)','start');
-        tick((left+w)/2,h-5,'Agreement with people (ρ)');
-        for(let i=Math.round(lo*10);i<=Math.round(top*10);i++){
-          const v=i/10;
-          if(v<=rightValue) {
-            line(x(v),32,x(v),bottom);
-            tick(x(v),bottom+20,v.toFixed(1));
-          }
-          if(v>=bottomValue) {
-            line(left,y(v),w-16,y(v));
-            tick(left-9,y(v)+4,v.toFixed(1),'end');
-          }
-        }
-        line(x(bottomValue),bottom,w-16,y(rightValue),{opacity:.9,'stroke-dasharray':'5 4','stroke-width':1.5});
-        // Averages across models: where the typical model lands with people (vertical) and with its peers (horizontal).
-        const avgX=x(people), avgY=y(peers);
-        line(avgX,32,avgX,bottom,{opacity:.75,'stroke-dasharray':'1 4','stroke-width':1.5});
-        line(left,avgY,w-16,avgY,{opacity:.75,'stroke-dasharray':'1 4','stroke-width':1.5});
-        tick(avgX+5,bottom-8,'Average with people '+fmt(people),'start');
-        tick(w-18,avgY-6,'Average with peers '+fmt(peers),'end');
-        draw(guide,'circle',{cx:avgX,cy:avgY,r:5,fill:'none',stroke:'currentColor','stroke-width':1.5,'aria-label':'Average model'});
-        for(const p of visible) Object.assign(p,{x:x(p.human),y:y(p.consensus)});
-      }
-      for(const p of visible){
+      // Rotate the map to fit the diagonal, preserving a single scale for both axes.
+      const angle=Math.atan2(h,w), c=Math.cos(angle), s=Math.sin(angle);
+      const coords=data.smacof.points.map(([x,y])=>[c*x+s*y,s*x-c*y]);
+      const [xs,ys]=[0,1].map(i=>coords.map(pair=>pair[i]));
+      const scale=Math.min((w-36)/(Math.max(...xs)-Math.min(...xs)),
+                           (h-44)/(Math.max(...ys)-Math.min(...ys)));
+      const centre=vals=>(Math.max(...vals)+Math.min(...vals))/2;
+      for(const p of points){
+        p.x=w/2+(xs[p.i]-centre(xs))*scale;
+        p.y=h/2+(ys[p.i]-centre(ys))*scale;
         const {a,model,x,y,i}=p;
         const info=a.name+(i?' · People '+p.human.toFixed(3)+' · Peers '+p.consensus.toFixed(3):'');
         const g=p.g=draw(svg,'g',{role:'button',tabindex:0,'aria-label':info,fill:'currentColor'});
         g.style.color=colors[a.family];
         const marker=draw(g,'g',{transform:`translate(${x} ${y})`});
         draw(marker,'circle',{r:9,fill:'transparent'});
-        draw(marker,'circle',{r:!i && radial?13:7,class:'ring'});
-        if(!i && radial) draw(marker,'path',{d:'M0 -10 3 -3 10 -3 4 2 6 9 0 5 -6 9 -4 2 -10 -3 -3 -3Z'});
+        draw(marker,'circle',{r:!i?13:7,class:'ring'});
+        if(!i) draw(marker,'path',{d:'M0 -10 3 -3 10 -3 4 2 6 9 0 5 -6 9 -4 2 -10 -3 -3 -3Z'});
         else draw(marker,'circle',{r:4.5,stroke:'var(--ground)'});
-        p.label=draw(g,'text',{'dominant-baseline':'central'},tree && w>=440?a.name:short(a));
+        p.label=draw(g,'text',{'dominant-baseline':'central'},short(a));
         const show=()=>caption.textContent=info+(model.chip.disabled?' · Deselect a model first.':'');
         g.onfocus=g.onmouseenter=show;
         g.onblur=g.onmouseleave=()=>caption.textContent=hint;
@@ -342,35 +272,39 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
       }
       sync();
       // Move only labels. Prefer short leaders pointing out of the cluster.
-      for(const p of visible){
+      for(const p of points){
         const {x,y,label}=p;
         const len=Math.ceil(label.getComputedTextLength()*1.08);
         let lx=x+11,ly=y;
-        if(radial && !p.i){lx=x-len/2;ly=y+21;}
-        else if(!tree){
-          let best=Infinity;
-          for(const dir of [1,-1]) for(let dy=-Math.floor(h/2)*2;dy<h;dy+=2){
-            const cy=y+dy;
-            if(cy<(radial?11:30)||cy>h-(radial?11:59)) continue;
-            const edge=x+dir*(Math.abs(dy)<12?11:5);
-            const l=dir>0?edge:edge-len;
-            if(l<(radial?1:35)||l+len>w-1) continue;
-            const cost=Math.abs(dy)+(radial && dir*(x-w/2)<0?60:0);
-            if(cost>=best||boxes.some(([a,b,c,d])=>l<c+3 && l+len>a-3 && cy-10<d && cy+10>b))continue;
-            lx=l;ly=cy;best=cost;
+        let best=Infinity;
+        for(const dir of [1,-1]) for(let dx=0;dx<=100;dx+=5) for(let cy=12;cy<h-10;cy+=2){
+          const dy=Math.abs(cy-y);
+          const edge=x+dir*(dx+(dy<13?(p.i?11:16):4));
+          const l=dir>0?edge:edge-len;
+          if(l<1||l+len>w-1) continue;
+          let cost=Math.hypot(dx,dy)+(dir*(x-w/2)<0?4:0);
+          // Keep leader lines clear of other markers and previously placed labels.
+          if(cost>=best) continue;
+          const steps=Math.ceil(Math.hypot(edge-x,cy-y)/4);
+          let blocked=false;
+          for(let j=1;j<steps;j++){
+            const u=x+(edge-x)*j/steps,v=y+(cy-y)*j/steps;
+            if(boxes.some(([a,b,c,d],i)=>i!==p.i && u>a && u<c && v>b && v<d)){
+              blocked=true;
+              break;
+            }
           }
-          if(Math.abs(ly-y)>5)draw(links,'line',{x1:x,y1:y,x2:lx>x?lx-2:lx+len+2,y2:ly,stroke:colors[p.a.family],opacity:.6});
+          if(blocked) cost+=35;
+          if(cost>=best) continue;
+          if(boxes.some(([a,b,c,d])=>l<c+3 && l+len>a-3 && cy-10<d && cy+10>b))continue;
+          lx=l;ly=cy;best=cost;
         }
+        if(Math.abs(ly-y)>5||Math.min(Math.abs(lx-x),Math.abs(lx+len-x))>16)draw(links,'line',{x1:x,y1:y,x2:lx>x?lx-2:lx+len+2,y2:ly,stroke:colors[p.a.family],opacity:.6});
         boxes.push([lx,ly-10,lx+len,ly+10]);
         label.setAttribute('x',lx);
         label.setAttribute('y',ly);
       }
     }
-    for(const button of document.querySelectorAll('#views button'))button.onclick=()=>{
-      view=button.dataset.view;
-      for(const b of button.parentElement.children)b.setAttribute('aria-pressed',b===button);
-      layout();
-    };
     $('#map-charts').hidden=false;
     $('#map-table').hidden=true;
     new ResizeObserver(layout).observe(svg);

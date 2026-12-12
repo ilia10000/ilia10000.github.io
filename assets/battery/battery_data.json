@@ -1428,40 +1428,40 @@
       }
     },
     {
-      "name": "Gemini 3.1 Pro Preview",
+      "name": "Nova Lite V1",
       "reference": true,
       "alignmentOnly": true,
       "count": 1,
       "cells": {
         "color": {
-          "value": 0.869789,
-          "display": "0.87",
-          "score": 0.869789
+          "value": 0.148873,
+          "display": "0.15",
+          "score": 0.148873
         },
         "loudness": {
-          "value": 0.96939,
-          "display": "0.97",
-          "score": 0.96939
+          "value": 0.026238,
+          "display": "0.03",
+          "score": 0.026238
         },
         "pitch": {
-          "value": 0.396093,
-          "display": "0.40",
-          "score": 0.396093
+          "value": -0.121275,
+          "display": "-0.12",
+          "score": 0
         },
         "taste": {
-          "value": 0.571379,
-          "display": "0.57",
-          "score": 0.571379
+          "value": -0.152725,
+          "display": "-0.15",
+          "score": 0
         },
         "timbre": {
-          "value": 0.187496,
-          "display": "0.19",
-          "score": 0.187496
+          "value": 0.012995,
+          "display": "0.01",
+          "score": 0.012995
         },
         "vocal_consonant": {
-          "value": 0.61431,
-          "display": "0.61",
-          "score": 0.61431
+          "value": 0.501724,
+          "display": "0.50",
+          "score": 0.501724
         }
       }
     }
