@@ -170,37 +170,37 @@
       "name": "GPT-6.3 Astra",
       "cells": {
         "pitch": {
-          "value": 0.94765,
+          "value": 0.954142,
           "display": "0.95",
-          "score": 0.94765,
+          "score": 0.954142,
           "finding": "Its pitch ratings correlated 0.95 with people’s.",
           "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
-          "lift": "0.10"
+          "lift": "0.07"
         },
         "color": {
-          "value": 0.890692,
+          "value": 0.890415,
           "display": "0.89",
-          "score": 0.890692
+          "score": 0.890415
         },
         "loudness": {
-          "value": 0.971482,
+          "value": 0.971506,
           "display": "0.97",
-          "score": 0.971482
+          "score": 0.971506
         },
         "taste": {
-          "value": 0.568026,
-          "display": "0.57",
-          "score": 0.568026
+          "value": 0.548666,
+          "display": "0.55",
+          "score": 0.548666
         },
         "timbre": {
-          "value": 0.420205,
-          "display": "0.42",
-          "score": 0.420205
+          "value": 0.438055,
+          "display": "0.44",
+          "score": 0.438055
         },
         "vocal_consonant": {
-          "value": 0.616603,
-          "display": "0.62",
-          "score": 0.616603
+          "value": 0.628823,
+          "display": "0.63",
+          "score": 0.628823
         },
         "gambles": {
           "value": 0.79,
@@ -237,11 +237,11 @@
           "trials": 80
         },
         "numbers": {
-          "value": 0.983,
-          "display": "0.98",
-          "score": 0.983,
-          "finding": "Closeness in value explained 98% of its ratings’ variation.",
-          "note": "The number of edits needed to turn one string of digits into the other explained 4%."
+          "value": 0.991776,
+          "display": "0.99",
+          "score": 0.991776,
+          "finding": "Closeness in value explained 99% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 3%."
         },
         "associations": {
           "value": 0.021269,
@@ -1462,44 +1462,6 @@
           "value": 0.61431,
           "display": "0.61",
           "score": 0.61431
-        }
-      }
-    },
-    {
-      "name": "GPT 6.3 Astra Codex",
-      "reference": true,
-      "alignmentOnly": true,
-      "count": 1,
-      "cells": {
-        "color": {
-          "value": 0.887279,
-          "display": "0.89",
-          "score": 0.887279
-        },
-        "loudness": {
-          "value": 0.971411,
-          "display": "0.97",
-          "score": 0.971411
-        },
-        "pitch": {
-          "value": 0.951587,
-          "display": "0.95",
-          "score": 0.951587
-        },
-        "taste": {
-          "value": 0.522366,
-          "display": "0.52",
-          "score": 0.522366
-        },
-        "timbre": {
-          "value": 0.415279,
-          "display": "0.42",
-          "score": 0.415279
-        },
-        "vocal_consonant": {
-          "value": 0.63509,
-          "display": "0.64",
-          "score": 0.63509
         }
       }
     }

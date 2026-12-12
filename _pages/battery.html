@@ -213,6 +213,11 @@ title: "Model battery | AI Thought Partner Lab"
   #bars .ticks{grid-column:2;display:flex;justify-content:space-between;color:var(--ink-2);font-size:12px}
   #ceiling:before{content:"";display:inline-block;width:20px;border-top:2px dashed;margin:0 6px 4px 0}
   #families{display:flex;gap:6px 18px;flex-wrap:wrap;font-weight:700}
+  #views{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap}
+  #views button{font:700 16px var(--font);cursor:pointer;background:none;border:0;padding:3px 0 5px;color:var(--ink-2);border-bottom:2px solid transparent}
+  #views button[aria-pressed=true],#views button:hover{color:var(--ink);border-color:currentColor}
+  #scatter .guide{font-size:12px;fill:var(--ink-2)}
+  #scatter text{paint-order:stroke;stroke:var(--ground);stroke-width:4px}
   #scatter{display:block;width:100%;font-weight:500}
   #scatter g[role=button]{cursor:pointer;outline:none}
   #scatter .ring{fill:none;stroke:transparent}
@@ -304,13 +309,17 @@ title: "Model battery | AI Thought Partner Lab"
     <div id="map-charts" hidden>
       <div>
         <h3>Agreement with people</h3>
-        <p>Mean Spearman ρ · 95% confidence intervals</p>
+        <p>Senses and colour naming · Mean ρ with 95% intervals</p>
         <div id="bars"></div>
         <p id="ceiling"></p>
       </div>
       <div>
-        <h3>Similarity between models</h3>
-        <p>Select a point or label to update the radar and leaderboard.</p>
+        <div id="views" role="group" aria-label="Compare rankings across shared tasks">
+          <button type="button" aria-pressed="true" data-view="a">People vs peers</button>
+          <button type="button" aria-pressed="false" data-view="b">Radial map</button>
+          <button type="button" aria-pressed="false" data-view="c">Tree</button>
+        </div>
+        <p id="view-help"></p>
         <div id="families"></div>
         <svg id="scatter" role="group" aria-label="Map of similarities between models and people"></svg>
         <p id="map-caption"></p>
@@ -319,7 +328,9 @@ title: "Model battery | AI Thought Partner Lab"
     <div id="map-table">{% endraw %}{% include alignment-table.html %}{% raw %}</div>
     <details>
       <summary>How we measured this</summary>
-      <p>We ranked pairs by similarity and averaged Spearman correlations across six sensory tasks and, where available, colour naming in four languages. We resampled items 1,000 times for the intervals and estimated the human ceiling from split-half reliability for pitch and consonants. The map and heatmap also include shared image sets, even partial runs, and use number similarity only between models. Classical multidimensional scaling places points using a distance of one minus the mean correlation across shared tasks.</p>
+      <p>We ranked pairs by similarity and averaged Spearman correlations across six sensory tasks and, where available, colour naming in four languages. We resampled items 1,000 times for the intervals and estimated the human ceiling from split-half reliability for pitch and consonants. The three views and heatmap also include shared image sets, even partial runs, and use number similarity only between models.</p>
+      <p>We pooled GPT-6.3 Astra’s API and Codex ratings before ranking. For each item pair we averaged the two ratings or used the only available rating. For colour naming we averaged the probabilities of giving two chips the same name.</p>
+      <p>The scatter compares each model’s agreement with people to its mean agreement with all other models. The radial map uses one minus agreement with people as radius. We order models around the circle by similarity, starting with average linkage and reversing groups to reduce the sum of distances between neighbours. The tree joins the two closest groups at their mean distance across all pairs. Distance is one minus mean Spearman ρ.</p>
       <a href="/images/battery/alignment_heatmap.png"><img loading="lazy" src="/images/battery/alignment_heatmap.png" alt="Heatmap of mean correlations for every pair of models and people. Open for full size."></a>
     </details>
   </section>
@@ -667,7 +678,7 @@ title: "Model battery | AI Thought Partner Lab"
   </section>
   <div class="page jump"><a href="#">Back to top ↑</a></div>
 </main>
-<script src="/assets/battery/battery.js?v=202612121503" defer></script>
+<script src="/assets/battery/battery.js?v=202612121607" defer></script>
 <script>
   const theme = document.getElementById('theme');
   const root = document.documentElement;

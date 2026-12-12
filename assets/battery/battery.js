@@ -180,7 +180,7 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
   update();
   $('.overview').hidden = false;
   fetch('/assets/battery/alignment_data.json?t='+Date.now()).then(r=>r.json()).then(data=>{
-    const {agents,peers,people,variance,ceiling} = data;
+    const {agents,peers,people,ceiling} = data;
     const colors = {GPT:'light-dark(#00776c,#61d5c1)',Gemini:'light-dark(#4255bf,#a8b6ff)',
       Claude:'light-dark(#b64b1b,#ffac80)',Other:'light-dark(#804789,#dfa7f2)',People:'var(--ink)'};
     const short = a => a.name.replace(/^Gemini (\S+) Flash$/,'Flash $1')
@@ -209,12 +209,20 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
     $('#ceiling').textContent='Human ceiling '+fmt(ceiling)+' (pitch and consonants only). ';
     add($('#ceiling'),'span','* Paper models.').style.whiteSpace='nowrap';
     for(const family of new Set(agents.map(a=>a.family))) {
-      add($('#families'),'span',(family==='People'?'★ ':'● ')+family).style.color=colors[family];
+      add($('#families'),'span','● '+family).style.color=colors[family];
     }
-    const caption=$('#map-caption');
-    const note='Closer points indicate more similar rankings. The map captures '+(100*variance).toFixed(1)+'% of the positive variance. Distances are approximate.';
-    caption.textContent=note;
-    const svg=$('#scatter');
+    const caption=$('#map-caption'),svg=$('#scatter');
+    const notes={
+      a:'Above the dashed line, models agree more with their peers than with people.',
+      b:'Closer to the centre means closer to people. Neighbours around the circle tend to agree.',
+      c:'Follow two branches to their first meeting. A shorter distance means more similar rankings.'
+    };
+    const hint='Select a label to update the radar and leaderboard.';
+    let view='a';
+    const points=agents.map((a,i)=>({
+      a,i,model:models.find(m=>m.name===a.model),human:data.matrix[i][0],
+      consensus:data.matrix[i].slice(1).reduce((sum,v,j)=>sum+(j+1===i?0:v),0)/(agents.length-2)
+    }));
     function draw(parent,tag,attrs,text) {
       const el=document.createElementNS(svg.namespaceURI,tag);
       for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
@@ -222,114 +230,138 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
       parent.append(el);
       return el;
     }
-    // Rotate both axes together to leave more room for the labels on the left.
-    const angle=Math.PI/15;
-    const points=agents.map(a=>{
-      const model=models.find(m=>m.name===a.model);
-      const info=a.name+' · '+a.family+' · ρ with people '+a.agreement.toFixed(3);
-      const g=draw(svg,'g',{role:'button',tabindex:0,'aria-label':info,fill:'currentColor'});
-      g.style.color=colors[a.family];
-      const line=draw(g,'line',{stroke:'currentColor',opacity:.55,'stroke-width':1});
-      const marker=draw(g,'g',{});
-      draw(marker,'circle',{r:11,fill:'transparent'});
-      draw(marker,'circle',{r:a.family==='People'?14:8,class:'ring'});
-      if(a.family==='People') draw(marker,'path',{d:'M0 -12 3 -4 12 -4 5 2 7 11 0 6 -7 11 -5 2 -12 -4 -3 -4Z'});
-      else draw(marker,'circle',{r:5});
-      const label=draw(g,'text',{'dominant-baseline':'central'},short(a));
-      const show=()=>caption.textContent=info+(model.chip.disabled?' · Deselect a model first (four selected).':'');
-      g.onfocus=g.onmouseenter=show;
-      g.onblur=g.onmouseleave=()=>caption.textContent=note;
-      g.onclick=()=>{model.chip.click();show();};
-      g.onkeydown=e=>{
-        if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)g.onclick();}
-      };
-      return {a,g,marker,label,line,model,
-        u:a.x*Math.cos(angle)+a.y*Math.sin(angle),
-        v:a.y*Math.cos(angle)-a.x*Math.sin(angle)};
-    });
     function sync() {
-      for(const {model,g} of points) {
+      for(const {model,g} of points) if(g) {
         g.setAttribute('aria-pressed',!!model.selected);
         g.setAttribute('aria-disabled',model.chip.disabled);
       }
     }
     charts.push(sync);
-    sync();
-    const scaleBar=draw(svg,'g',{fill:'var(--ink-2)'});
-    const scaleLine=draw(scaleBar,'path',{stroke:'currentColor','stroke-width':1.5,fill:'none'});
-    draw(scaleBar,'text',{x:0,y:19},'0.10 distance');
-    $('#map-charts').hidden=false;
-    $('#map-table').hidden=true;
-
     function layout() {
-      const width=svg.clientWidth;
-      const height=Math.min(420,Math.max(335,width*.76));
-      svg.setAttribute('height',height);
-      const xs=points.map(p=>p.u),ys=points.map(p=>p.v);
-      const dx=Math.max(...xs)-Math.min(...xs),dy=Math.max(...ys)-Math.min(...ys);
-      const scale=Math.min((width-44)/dx,(height-56)/dy);
-      scaleBar.setAttribute('transform','translate('+(width-99)+' '+(height-28)+')');
-      scaleLine.setAttribute('d','M0 -4v8M0 0h'+scale*.1+'v-4v8');
-      for(const p of points) {
-        p.x=(width-scale*dx)/2+(p.u-Math.min(...xs))*scale;
-        p.y=(height-scale*dy)/2+(Math.max(...ys)-p.v)*scale;
-      }
-      // Separate coincident hit targets just enough to distinguish their rings.
-      for(let n=0;n<20;n++) for(const [i,p] of points.entries()) for(const q of points.slice(i+1)) {
-        const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y);
-        if(d>=16) continue;
-        const shift=(16-d)/2;
-        const sx=d?shift*x/d:shift,sy=d?shift*y/d:0;
-        p.x-=sx;p.y-=sy;q.x+=sx;q.y+=sy;
-      }
-      const boxes=points.map(p=>[p.x-10,p.y-10,p.x+10,p.y+10]);
-      boxes.push([width-104,height-39,width,height]);
-      // Fan dense clusters into two ordered columns. Isolated points get first
-      // choice of space beside their markers.
-      const isolated=[],cluster=[];
-      for(const p of points) {
-        const close=points.some(q=>q!==p && Math.hypot(q.a.x-p.a.x,q.a.y-p.a.y)<.08);
-        (close?cluster:isolated).push(p);
-      }
-      const split=[...cluster].sort((a,b)=>a.u-b.u)[Math.floor(cluster.length/2)]?.u;
-      function place(p,side=0,target=p.y) {
-        const {x,y,label,marker,line}=p;
-        const w=Math.ceil(label.getComputedTextLength()*1.05)+4;
-        marker.setAttribute('transform','translate('+x+' '+y+')');
-        let left,cy;
-        search: for(let offset=0;offset<height;offset+=3) {
-          for(const h of [target-offset,target+offset]) for(const dir of side?[side]:[1,-1]) {
-            if(h<11||h>height-11) continue;
-            const gap=side===1?30:p.a.family==='People'?19:15;
-            for(let k=gap;k<=gap+(side?40:0);k+=4) {
-              const l=x+(dir===1?k:-k-w);
-              if(l<1||l+w>width-1) break;
-              if(boxes.some(([a,b,c,d])=>l<c && l+w>a && h-11<d && h+11>b)) continue;
-              left=l;cy=h;break search;
-            }
+      const w=svg.clientWidth;
+      if(!w) return;
+      $('#families').firstElementChild.hidden=view==='a';
+      const tree=view==='c',radial=view==='b';
+      const h=tree?28*agents.length+52:radial?Math.min(w+16,430):410;
+      svg.setAttribute('height',h);
+      svg.setAttribute('aria-label',document.querySelector('#views [aria-pressed=true]').textContent);
+      svg.replaceChildren();
+      $('#view-help').textContent=notes[view];
+      caption.textContent=hint;
+      const guide=draw(svg,'g',{class:'guide'});
+      const links=draw(svg,'g',{'pointer-events':'none'});
+      const line=(x1,y1,x2,y2,attrs={})=>draw(guide,'line',{x1,y1,x2,y2,stroke:'var(--ink-3)',opacity:.23,...attrs});
+      const tick=(x,y,t,anchor='middle')=>draw(guide,'text',{x,y,'text-anchor':anchor},t);
+      const visible=view==='a'?points.slice(1):points;
+      const boxes=[];
+      if(tree) {
+        const right=w-(w<440?122:181);
+        const max=Math.ceil(data.merges.at(-1)[2]*10)/10;
+        const x=d=>right-(right-14)*d/max;
+        for(let n=0;n<=max*10;n++){
+          const u=x(n/10);
+          line(u,5,u,h-50);
+          tick(u,h-31,(n/10).toFixed(1));
+        }
+        tick(14,h-7,'Distance at merge (1 − ρ)','start');
+        const nodes=points.map(p=>({x:right,y:16+28*data.order.indexOf(p.i)}));
+        points.forEach(p=>Object.assign(p,nodes[p.i]));
+        for(const [i,j,distance] of data.merges) {
+          const a=nodes[i],b=nodes[j],u=x(distance);
+          const path=draw(guide,'path',{d:`M${a.x} ${a.y}H${u}V${b.y}H${b.x}`,stroke:'var(--ink-2)',fill:'none','stroke-width':1.5});
+          draw(path,'title',{},'Merge distance '+distance.toFixed(5));
+          nodes.push({x:u,y:(a.y+b.y)/2});
+        }
+      } else if(radial) {
+        const cx=w/2,cy=h/2,scale=Math.min(h-40,w-36)/1.5;
+        Object.assign(points[0],{x:cx,y:cy});
+        for(const r of [.25,.5,.75]){
+          draw(guide,'circle',{cx,cy,r:r*scale,stroke:'var(--ink-3)',opacity:.45,fill:'none'});
+          tick(cx,cy-r*scale+4,fmt(1-r));
+          boxes.push([cx-19,cy-r*scale-9,cx+19,cy-r*scale+9]);
+        }
+        data.circle.forEach((id,i)=>{
+          const angle=2*Math.PI*(i+.5)/data.circle.length;
+          const r=(1-points[id].human)*scale;
+          Object.assign(points[id],{x:cx+r*Math.sin(angle),y:cy-r*Math.cos(angle)});
+        });
+      } else {
+        const left=40,bottom=h-49;
+        const lo=Math.floor(Math.min(...visible.map(p=>p.human))*10)/10;
+        const bottomValue=Math.floor(Math.min(...visible.map(p=>p.consensus))*10)/10;
+        const top=Math.ceil(Math.max(...visible.map(p=>p.consensus))*10)/10;
+        const rightValue=Math.ceil(Math.max(...visible.map(p=>p.human))*10)/10;
+        const x=v=>left+(w-left-16)*(v-lo)/(rightValue-lo);
+        const y=v=>bottom-(bottom-32)*(v-bottomValue)/(top-bottomValue);
+        tick(left,15,'Agreement with peers (ρ)','start');
+        tick((left+w)/2,h-5,'Agreement with people (ρ)');
+        for(let i=Math.round(lo*10);i<=Math.round(top*10);i++){
+          const v=i/10;
+          if(v<=rightValue) {
+            line(x(v),32,x(v),bottom);
+            tick(x(v),bottom+20,v.toFixed(1));
+          }
+          if(v>=bottomValue) {
+            line(left,y(v),w-16,y(v));
+            tick(left-9,y(v)+4,v.toFixed(1),'end');
           }
         }
-        if(left===undefined && side) return place(p);
-        if(left===undefined){left=0;cy=height-12;}
-        boxes.push([left,cy-11,left+w,cy+11]);
-        label.setAttribute('x',left+2);
-        label.setAttribute('y',cy);
-        const end=left>x?left-2:left+w+2;
-        const length=Math.hypot(end-x,cy-y);
-        line.style.display=length<13?'none':'';
-        line.setAttribute('x1',x+(end-x)*10/length);
-        line.setAttribute('y1',y+(cy-y)*10/length);
-        line.setAttribute('x2',end);
-        line.setAttribute('y2',cy);
+        line(x(bottomValue),bottom,w-16,y(rightValue),{opacity:.9,'stroke-dasharray':'5 4','stroke-width':1.5});
+        for(const p of visible) Object.assign(p,{x:x(p.human),y:y(p.consensus)});
       }
-      for(const p of isolated) place(p,0,p.x>width-50?p.y+30:p.y);
-      for(const side of [-1,1]) {
-        const bank=cluster.filter(p=>(p.u<split?-1:1)===side).sort((a,b)=>a.y-b.y);
-        if(!bank.length) continue;
-        const center=bank.reduce((sum,p)=>sum+p.y,0)/bank.length;
-        bank.forEach((p,i)=>place(p,side,center-(side<0?12:0)+25*(i-(bank.length-1)/2)));
+      for(const p of visible){
+        const {a,model,x,y,i}=p;
+        const info=a.name+(i?' · People '+p.human.toFixed(3)+' · Peers '+p.consensus.toFixed(3):'');
+        const g=p.g=draw(svg,'g',{role:'button',tabindex:0,'aria-label':info,fill:'currentColor'});
+        g.style.color=colors[a.family];
+        const marker=draw(g,'g',{transform:`translate(${x} ${y})`});
+        draw(marker,'circle',{r:9,fill:'transparent'});
+        draw(marker,'circle',{r:!i && radial?13:7,class:'ring'});
+        if(!i && radial) draw(marker,'path',{d:'M0 -10 3 -3 10 -3 4 2 6 9 0 5 -6 9 -4 2 -10 -3 -3 -3Z'});
+        else draw(marker,'circle',{r:4.5,stroke:'var(--ground)'});
+        p.label=draw(g,'text',{'dominant-baseline':'central'},tree && w>=440?a.name:short(a));
+        const show=()=>caption.textContent=info+(model.chip.disabled?' · Deselect a model first.':'');
+        g.onfocus=g.onmouseenter=show;
+        g.onblur=g.onmouseleave=()=>caption.textContent=hint;
+        g.onclick=()=>{model.chip.click();show();};
+        g.onkeydown=e=>{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)g.onclick();}
+        };
+        boxes.push([x-8,y-8,x+8,y+8]);
+      }
+      sync();
+      // Move only labels. Prefer short leaders pointing out of the cluster.
+      for(const p of visible){
+        const {x,y,label}=p;
+        const len=Math.ceil(label.getComputedTextLength()*1.08);
+        let lx=x+11,ly=y;
+        if(radial && !p.i){lx=x-len/2;ly=y+21;}
+        else if(!tree){
+          let best=Infinity;
+          for(const dir of [1,-1]) for(let dy=-Math.floor(h/2)*2;dy<h;dy+=2){
+            const cy=y+dy;
+            if(cy<(radial?11:30)||cy>h-(radial?11:59)) continue;
+            const edge=x+dir*(Math.abs(dy)<12?11:5);
+            const l=dir>0?edge:edge-len;
+            if(l<(radial?1:35)||l+len>w-1) continue;
+            const cost=Math.abs(dy)+(radial && dir*(x-w/2)<0?60:0);
+            if(cost>=best||boxes.some(([a,b,c,d])=>l<c+3 && l+len>a-3 && cy-10<d && cy+10>b))continue;
+            lx=l;ly=cy;best=cost;
+          }
+          if(Math.abs(ly-y)>5)draw(links,'line',{x1:x,y1:y,x2:lx>x?lx-2:lx+len+2,y2:ly,stroke:colors[p.a.family],opacity:.6});
+        }
+        boxes.push([lx,ly-10,lx+len,ly+10]);
+        label.setAttribute('x',lx);
+        label.setAttribute('y',ly);
       }
     }
+    for(const button of document.querySelectorAll('#views button'))button.onclick=()=>{
+      view=button.dataset.view;
+      for(const b of button.parentElement.children)b.setAttribute('aria-pressed',b===button);
+      layout();
+    };
+    $('#map-charts').hidden=false;
+    $('#map-table').hidden=true;
     new ResizeObserver(layout).observe(svg);
     document.fonts.ready.then(()=>{
       layout();
