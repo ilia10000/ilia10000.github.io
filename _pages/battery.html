@@ -194,6 +194,42 @@ title: "Model battery | AI Thought Partner Lab"
     .tools button{font-size:13px}
     h1{font-size:clamp(30px,9vw,38px)}
   }
+  #map{padding-block:16px 44px}
+  #map h2{font-size:clamp(26px,3vw,33px);padding-bottom:14px}
+  #map-finding{font-size:var(--s2);margin:16px 0 32px;max-width:none}
+  #map-charts{display:grid;grid-template-columns:46% 49%;justify-content:space-between;gap:32px 0}
+  #map-charts>div{min-width:0}
+  #map-charts p,#families{font-size:15px;color:var(--ink-2);margin:6px 0 12px}
+  #map img{display:block;width:100%;max-width:900px}
+  #map-table{max-width:510px}
+  #bars,#scatter,#families{font-size:14px;font-variant-numeric:tabular-nums}
+  #bars{display:grid;grid-template-columns:max-content 1fr auto;gap:0 12px;align-items:center}
+  #bars b{font-weight:500}
+  #bars .track{position:relative;height:28px;display:flex;align-items:center}
+  #bars .track:after{content:"";position:absolute;left:var(--ceiling);height:100%;border-left:1.5px dashed var(--ink-2)}
+  #bars i{height:9px;background:currentColor;opacity:.72}
+  #bars .ci{position:absolute;border-inline:1px solid var(--ink);height:7px;display:grid;align-items:center}
+  #bars .ci:before{content:"";border-top:1px solid var(--ink)}
+  #bars .ticks{grid-column:2;display:flex;justify-content:space-between;color:var(--ink-2);font-size:12px}
+  #ceiling:before{content:"";display:inline-block;width:20px;border-top:2px dashed;margin:0 6px 4px 0}
+  #families{display:flex;gap:6px 18px;flex-wrap:wrap;font-weight:700}
+  #scatter{display:block;width:100%;font-weight:500}
+  #scatter g[role=button]{cursor:pointer;outline:none}
+  #scatter .ring{fill:none;stroke:transparent}
+  #scatter [aria-pressed=true] .ring{stroke:currentColor;stroke-width:1.5}
+  #scatter [aria-pressed=true] text{font-weight:700}
+  #scatter g:is(:hover,:focus-visible) text{text-decoration:underline}
+  #scatter g:is(:hover,:focus-visible) .ring{stroke:var(--ink);stroke-width:2}
+  #scatter [aria-disabled=true]{cursor:default}
+  @media(max-width:950px){
+    #map-charts{grid-template-columns:100%}
+    #map-finding{font-size:18px}
+  }
+  @media(max-width:520px){
+    #bars,#scatter{font-size:13px}
+    #bars{column-gap:7px}
+    #map-charts p,#families{font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -260,7 +296,32 @@ title: "Model battery | AI Thought Partner Lab"
     <div class="scroll" tabindex="0" role="region" aria-label="Experiment results">
       {% endraw %}{% include battery-table.html %}{% raw %}
     </div>
-    <p>People and GPT-4 references come from the papers. <span class="narrow">Scroll sideways for all scores.</span> * Colour estimates use fewer samples or fill missing swatches with the closest observed colour. <span style="white-space:nowrap">† Some replies were cut off.</span></p>
+    <p>People, GPT-3, GPT-3.5 and GPT-4 references come from the papers. <span class="narrow">Scroll sideways for all scores.</span> * Colour estimates use fewer samples or fill missing swatches with the closest observed colour. <span style="white-space:nowrap">† Some replies were cut off.</span></p>
+  </section>
+  <section class="page" id="map" aria-labelledby="map-title">
+    <h2 id="map-title">Which models think alike?</h2>
+    <p id="map-finding"></p>
+    <div id="map-charts" hidden>
+      <div>
+        <h3>Agreement with people</h3>
+        <p>Mean Spearman ρ · 95% confidence intervals</p>
+        <div id="bars"></div>
+        <p id="ceiling"></p>
+      </div>
+      <div>
+        <h3>Similarity between models</h3>
+        <p>Select a point or label to update the radar and leaderboard.</p>
+        <div id="families"></div>
+        <svg id="scatter" role="group" aria-label="Map of similarities between models and people"></svg>
+        <p id="map-caption"></p>
+      </div>
+    </div>
+    <div id="map-table">{% endraw %}{% include alignment-table.html %}{% raw %}</div>
+    <details>
+      <summary>How we measured this</summary>
+      <p>We ranked pairs by similarity and averaged Spearman correlations across six sensory tasks and, where available, colour naming in four languages. We resampled items 1,000 times for the intervals and estimated the human ceiling from split-half reliability for pitch and consonants. The map and heatmap also include shared image sets, even partial runs, and use number similarity only between models. Classical multidimensional scaling places points using a distance of one minus the mean correlation across shared tasks.</p>
+      <a href="/images/battery/alignment_heatmap.png"><img loading="lazy" src="/images/battery/alignment_heatmap.png" alt="Heatmap of mean correlations for every pair of models and people. Open for full size."></a>
+    </details>
   </section>
   <div class="page cards" hidden>
     <div>
@@ -606,7 +667,7 @@ title: "Model battery | AI Thought Partner Lab"
   </section>
   <div class="page jump"><a href="#">Back to top ↑</a></div>
 </main>
-<script src="/assets/battery/battery.js?v=202612121502" defer></script>
+<script src="/assets/battery/battery.js?v=202612121503" defer></script>
 <script>
   const theme = document.getElementById('theme');
   const root = document.documentElement;

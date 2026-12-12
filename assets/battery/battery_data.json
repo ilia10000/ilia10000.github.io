@@ -1350,6 +1350,158 @@
         }
       },
       "count": 5
+    },
+    {
+      "name": "GPT-3",
+      "reference": true,
+      "alignmentOnly": true,
+      "count": 1,
+      "cells": {
+        "color": {
+          "value": 0.7633,
+          "display": "0.76",
+          "score": 0.7633
+        },
+        "loudness": {
+          "value": 0.7895,
+          "display": "0.79",
+          "score": 0.7895
+        },
+        "pitch": {
+          "value": 0.7088,
+          "display": "0.71",
+          "score": 0.7088
+        },
+        "taste": {
+          "value": 0.2231,
+          "display": "0.22",
+          "score": 0.2231
+        },
+        "timbre": {
+          "value": 0.4255,
+          "display": "0.43",
+          "score": 0.4255
+        },
+        "vocal_consonant": {
+          "value": 0.3453,
+          "display": "0.35",
+          "score": 0.3453
+        }
+      }
+    },
+    {
+      "name": "GPT-3.5",
+      "reference": true,
+      "alignmentOnly": true,
+      "count": 1,
+      "cells": {
+        "color": {
+          "value": 0.6432,
+          "display": "0.64",
+          "score": 0.6432
+        },
+        "loudness": {
+          "value": 0.8978,
+          "display": "0.90",
+          "score": 0.8978
+        },
+        "pitch": {
+          "value": 0.8159,
+          "display": "0.82",
+          "score": 0.8159
+        },
+        "taste": {
+          "value": 0.5474,
+          "display": "0.55",
+          "score": 0.5474
+        },
+        "timbre": {
+          "value": 0.4218,
+          "display": "0.42",
+          "score": 0.4218
+        },
+        "vocal_consonant": {
+          "value": 0.524,
+          "display": "0.52",
+          "score": 0.524
+        }
+      }
+    },
+    {
+      "name": "Gemini 3.1 Pro Preview",
+      "reference": true,
+      "alignmentOnly": true,
+      "count": 1,
+      "cells": {
+        "color": {
+          "value": 0.869789,
+          "display": "0.87",
+          "score": 0.869789
+        },
+        "loudness": {
+          "value": 0.96939,
+          "display": "0.97",
+          "score": 0.96939
+        },
+        "pitch": {
+          "value": 0.396093,
+          "display": "0.40",
+          "score": 0.396093
+        },
+        "taste": {
+          "value": 0.571379,
+          "display": "0.57",
+          "score": 0.571379
+        },
+        "timbre": {
+          "value": 0.187496,
+          "display": "0.19",
+          "score": 0.187496
+        },
+        "vocal_consonant": {
+          "value": 0.61431,
+          "display": "0.61",
+          "score": 0.61431
+        }
+      }
+    },
+    {
+      "name": "GPT 6.3 Astra Codex",
+      "reference": true,
+      "alignmentOnly": true,
+      "count": 1,
+      "cells": {
+        "color": {
+          "value": 0.887279,
+          "display": "0.89",
+          "score": 0.887279
+        },
+        "loudness": {
+          "value": 0.971411,
+          "display": "0.97",
+          "score": 0.971411
+        },
+        "pitch": {
+          "value": 0.951587,
+          "display": "0.95",
+          "score": 0.951587
+        },
+        "taste": {
+          "value": 0.522366,
+          "display": "0.52",
+          "score": 0.522366
+        },
+        "timbre": {
+          "value": 0.415279,
+          "display": "0.42",
+          "score": 0.415279
+        },
+        "vocal_consonant": {
+          "value": 0.63509,
+          "display": "0.64",
+          "score": 0.63509
+        }
+      }
     }
   ],
   "selection": "GPT 6.2 Sol had the highest mean across the 10 shared axes among previous models with bets, pitch, stereotypes, hidden rule and grammar results."
