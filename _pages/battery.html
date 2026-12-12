@@ -10,6 +10,7 @@ title: "Model battery | AI Thought Partner Lab"
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model battery | AI Thought Partner Lab</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Compare how AI models reason, associate words and predict human choices in nine experiments from the AI Thought Partner Lab.">
 <link rel="canonical" href="https://aitplab.org/battery/">
 {% endraw %}{% include jsonld-person.html %}{% raw %}
@@ -106,36 +107,60 @@ title: "Model battery | AI Thought Partner Lab"
   details p{margin:12px 0;max-width:74ch}
   .field :focus-visible{outline:2px solid currentColor;outline-offset:4px}
   #compare{padding-bottom:28px}
-  .overview{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:3%;margin:12px 0}
-  #radar{width:100%;max-width:570px;display:block;margin:auto}
-  #radar text{fill:var(--ink);font-size:18px;font-weight:700}
-  #radar .tick{font-size:15px;fill:var(--ink-2);stroke:var(--ground);stroke-width:5;paint-order:stroke}
-  #compare h2,.cards h2{font-size:26px;border:none;padding:0}
-  #compare p{font-size:15px;color:var(--ink-2);margin:8px 0 14px}
-  #chips{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-  #chips button{display:grid;grid-template-columns:24px auto;align-items:center;column-gap:9px;background:var(--ground);color:var(--ink);font:700 15px var(--font);text-align:left;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:9px;cursor:pointer;padding:8px 11px}
-  #chips button[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 9%,var(--ground))}
-  #chips button:hover{border-color:var(--tone)}
-  #chips button:disabled{opacity:.55;cursor:default}
-  #chips i{grid-row:1/3;border-top:3px solid var(--tone)}
-  #chips small{font-weight:400;color:var(--ink-2);margin-top:2px}
-  #compare details{border-block:1px solid var(--edge);margin-bottom:26px}
-  #compare summary{width:100%;padding:14px 0}
+  #compare h2,.cards h2{font-size:var(--s4);border:none;padding:0}
+  #compare p{font-size:15px;color:var(--ink-2);margin:8px 0 16px}
+  .overview{margin:40px 0 16px}
+  .plots{display:grid;text-align:center}
+  .radar{width:100%;display:block;margin:auto}
+  .radar text{fill:var(--ink);font-size:18px;font-weight:700}
+  .radar .tick{font-size:15px;fill:var(--ink-2);stroke:var(--ground);stroke-width:5;paint-order:stroke}
+  .switch{display:flex;justify-content:center;margin-bottom:16px}
+  .switch button{background:var(--ground);border:2px solid var(--edge);color:var(--navy);font:700 clamp(15px,2vw,17px) var(--font);padding:10px clamp(12px,3vw,24px);cursor:pointer}
+  .switch button+button{border-left:none}
+  .switch [aria-pressed=true]{background:var(--navy);color:var(--ground)}
+  .radar{grid-area:1/1;max-width:660px;transition:opacity .18s}
+  .radar[aria-hidden=true]{opacity:0;pointer-events:none}
+  @media(prefers-reduced-motion:reduce){.radar{transition:none}}
+  .controls,#chips,.controls button{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+  .controls{margin:16px 0 8px}
+  .controls button{gap:8px;background:none;border:0;padding:8px 0;color:var(--ink);font:700 17px var(--font);cursor:pointer}
+  .controls button:hover span,#toggle:hover{text-decoration:underline;text-underline-offset:4px}
+  .controls button[aria-pressed=false]{color:var(--ink-2);font-weight:400}
+  .controls button:disabled{opacity:.5;cursor:default}
+  .controls i{width:28px;border-top:2px solid var(--tone)}
+  [aria-pressed=false] i{border-color:var(--ink-3);opacity:.35}
+  #chips small{display:none;font:inherit}
+  .picker{position:relative}
+  #toggle{color:var(--navy)}
+  #toggle:after{content:'▾'}
+  #more{position:absolute;right:0;top:100%;padding:8px 16px;background:var(--ground);border:2px solid var(--edge);z-index:5;max-height: min(360px,50vh);overflow:auto;width:260px}
+  #more button{justify-content:start;width:100%;font-size:15px}
+  #more button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+  #compare .guide{max-width:none;text-align:center}
+  #compare details{border-block:1px solid var(--ink-3);margin-bottom:40px}
+  #compare summary{width:100%;padding:16px 0}
   #definitions{columns:2;column-gap:40px}
+  #definitions h3{margin:0 0 8px;break-after:avoid}
   #definitions p{break-inside:avoid;margin-top:0}
-  .scroll{overflow:auto;margin-top:12px}
-  table{border-spacing:0;width:100%;font-size:14px;white-space:nowrap}
-  th,td{text-align:right;padding:9px 7px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-  th:first-child{position:sticky;left:0;text-align:left;background:var(--ground);padding-left:0;padding-right:12px}
-  thead th{vertical-align:top}
+  .scroll{overflow:auto;margin:16px 0}
+  table{border-spacing:0;width:100%;font-size:14px;font-variant-numeric:proportional-nums;line-height:1.35}
+  th,td{text-align:right;padding:8px 4px}
+  th:first-child{position:sticky;left:0;text-align:left;background:var(--ground);padding-left:0;white-space:nowrap}
+  thead th{vertical-align:bottom;border-bottom:1px solid var(--edge);font-size:13px}
+  .groups th{text-align:center;color:var(--navy);text-transform:uppercase;letter-spacing:.09em}
+  .groups th+th,tr:not(.groups)>:nth-child(9){border-left:1px solid color-mix(in srgb,var(--edge) 25%,transparent)}
   th span{display:block;font-size:12px;font-weight:400;color:var(--ink-2)}
-  th button{border:none;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
-  th button:after{content:' ↕';font-size:11px;color:var(--ink-2)}
-  [aria-sort=ascending] button:after{content:' ↑'}
-  [aria-sort=descending] button:after{content:' ↓'}
-  tbody tr.active :is(th,td){background:color-mix(in srgb,var(--tone) 8%,var(--ground))}
-  tbody tr.active th{box-shadow:inset 4px 0 var(--tone);padding-left:10px}
+  thead th:nth-child(14) button{max-width:6em}
+  th button{border:none;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:inherit}
+  th button:hover{text-decoration:underline}
+  [aria-sort] button{color:var(--blue-ink);text-decoration:underline}
+  [aria-sort=ascending] button:before{content:'↑'}
+  [aria-sort=descending] button:before{content:'↓'}
+  tbody th{font-weight:500}
+  tbody tr.active th{color:var(--tone);font-weight:700}
   tbody tr:hover td{background:var(--khaki)}
+  #compare .scroll+p{max-width:none}
+  @media(min-width:1180px){.narrow{display:none}}
   .cards{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:24px}
   .cards select{margin-bottom:0}
   .jump{margin-top:10px}
@@ -143,13 +168,19 @@ title: "Model battery | AI Thought Partner Lab"
   @media(max-width:800px){
     .intro{padding-top:22px}
     .lede{font-size:16px}
-    .overview{display:block;margin:18px 0}
-    #radar{margin-bottom:18px}
-    #radar text{font-size:21px}
-    #radar .tick{font-size:18px}
+    .radar text{font-size:22px}
+    .radar .tick{font-size:18px}
+    .overview{margin-top:24px}
     #definitions{columns:1}
-    #chips button{font-size:13px;grid-template-columns:14px auto;column-gap:6px;padding:8px 6px}
-    #chips small{font-size:11px}
+    #compare h2,.cards h2{font-size:26px}
+    .controls,#chips{gap:8px 12px}
+    .controls button{gap:4px;font-size:14px}
+    .controls i{width:16px}
+    #chips span:has(+small){display:none}
+    #chips small{display:block}
+    .picker{position:static}
+    .controls{position:relative}
+    #more{right:0}
     .cards>div,.cards label{display:block;width:100%}
     .jump{font-size:14px;gap:8px 12px}
     .inside{padding-block:26px 4px}
@@ -201,25 +232,35 @@ title: "Model battery | AI Thought Partner Lab"
   </div>
   <section class="page" id="compare">
     <div class="overview" hidden>
-      <svg id="radar" viewBox="-300 -233 600 462" role="img"></svg>
-      <div>
-        <h2>Compare models</h2>
-        <p>Choose up to four. Scores run from 0 at the centre to 1 at the edge. Higher means a closer match to people or better performance. Gaps show missing results.</p>
-        <div id="chips" role="group" aria-label="Radar overlays"></div>
+      <div class="switch" role="group" aria-label="Comparison">
+        <button aria-controls="well" aria-pressed="false">Thinks well</button>
+        <button aria-controls="like" aria-pressed="true">Thinks like people</button>
       </div>
+      <div class="plots">
+        <svg class="radar" id="well" viewBox="-292 -214 584 430" role="img" aria-hidden="true"></svg>
+        <svg class="radar" id="like" viewBox="-292 -214 584 430" role="img" aria-hidden="false"></svg>
+      </div>
+      <div class="controls">
+        <div id="chips" role="group" aria-label="Radar overlays"></div>
+        <div class="picker">
+          <button id="toggle" aria-expanded="false" aria-controls="more">More models</button>
+          <div id="more" role="group" aria-label="Select up to four" hidden></div>
+        </div>
+      </div>
+      <p class="guide">Choose up to four. Farther out means <span id="direction">a closer match to people</span>. Gaps show missing results.</p>
     </div>
     <details hidden>
       <summary>How each axis is scored</summary>
       <div id="definitions">
-        <p><strong>People.</strong> The dashed line covers only the four experiments with human results. Bets, Octave and Colour names measure closeness to people, so People score 1 by definition. Teaching uses the average score people earned.</p>
-        <p>“Run” counts experiments with results. A dash means there is no comparable result.</p>
+        <p><strong>People.</strong> The dashed outline marks a perfect match on the human comparison chart. On the performance chart, people have results for teaching and colour efficiency only. For English colours we used one winning name per swatch from each of three published maps (Lucid, Prolific and Lindsey &amp; Brown). These votes give an estimate because we lack individual responses.</p>
+        <p>“Run” counts experiments with results. We count teaching, colour naming and sensory similarity once each. Number similarity appears only in the cards because the paper gives no human comparison. A dash means there is no comparable result.</p>
       </div>
     </details>
     <h2>Leaderboard</h2>
     <div class="scroll" tabindex="0" role="region" aria-label="Experiment results">
       {% endraw %}{% include battery-table.html %}{% raw %}
     </div>
-    <p>People and the GPT-4 rows come from the papers. <span style="white-space:nowrap">† Some replies were cut off.</span></p>
+    <p>People and GPT-4 references come from the papers. <span class="narrow">Scroll sideways for all scores.</span> * Colour estimates use fewer samples or fill missing swatches with the closest observed colour. <span style="white-space:nowrap">† Some replies were cut off.</span></p>
   </section>
   <div class="page cards" hidden>
     <div>
@@ -325,7 +366,7 @@ title: "Model battery | AI Thought Partner Lab"
       </article>
       <article id="colors">
         <div>
-          <h3>How many names does it use for the same colors people saw?</h3>
+          <h3>How efficiently does it name colours?</h3>
           <p class="finding"></p>
         </div>
         <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="Four paint chips labeled mint, teal, turquoise and lavender." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
@@ -565,7 +606,7 @@ title: "Model battery | AI Thought Partner Lab"
   </section>
   <div class="page jump"><a href="#">Back to top ↑</a></div>
 </main>
-<script src="/assets/battery/battery.js?v=202612121423" defer></script>
+<script src="/assets/battery/battery.js?v=202612121502" defer></script>
 <script>
   const theme = document.getElementById('theme');
   const root = document.documentElement;

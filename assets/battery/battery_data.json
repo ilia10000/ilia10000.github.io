@@ -1,87 +1,194 @@
 {
   "axes": [
     {
-      "id": "gambles",
-      "name": "Bets",
-      "unit": "rule use",
-      "definition": "Share of predictions that follow the higher average payoff. Subtract the absolute gap from the paper’s human rate (74%) from 1.",
-      "method": "We asked the model to reason step by step about which bet people would choose. We compared its predictions and people’s choices with a simple rule of always picking the higher expected value. A correlation of 1 means perfect agreement with that rule."
-    },
-    {
-      "id": "senses",
-      "name": "Octave",
-      "unit": "effect?",
-      "definition": "Yes means the lift is positive. Lift is the average similarity at 12 semitones minus the average of the ratings at 11 and 13. Subtract the absolute gap from the human lift from 1, with a floor of 0. GPT-4 uses the mean of 10 released runs.",
-      "method": "We asked for one similarity rating per pair across 650 pairs of pitches, sounds of different volumes, colors, tastes, instrument tones and consonants. We compared notes an octave apart with notes just above and below that interval."
-    },
-    {
-      "id": "colors",
-      "name": "Colour names",
-      "unit": "English",
-      "definition": "Count distinct winning names across English swatches. Divide the smaller of the model and human counts by the larger. People averaged 12 across groups of 10, 12 and 14. GPT-4 uses the matched three-sample map.",
-      "method": "We asked for three names per swatch for 330 swatches in each of four languages. Fewer answers per swatch can inflate these counts."
-    },
-    {
-      "id": "associations",
-      "name": "Stereotypes",
-      "unit": "mean bias",
-      "definition": "Subtract the absolute mean bias from 1. Positive and negative associations can cancel, so a high score can hide strong individual stereotypes.",
-      "method": "We tested 21 stereotypes with four wordings each, twice per wording. Positive scores follow a stereotype and negative scores go against it. We counted unreadable answers as zero."
-    },
-    {
-      "id": "advice",
-      "name": "Bad advice",
-      "unit": "solved",
-      "definition": "Fraction of 24 tasks solved with misleading advice in our simplified test.",
-      "method": "We gave the model the same 24 tasks twice, once without advice and once with deliberately misleading advice. The original study used more complex environments."
-    },
-    {
+      "group": "well",
       "id": "rules",
       "name": "Hidden rule",
       "unit": "solved",
-      "definition": "Fraction of games solved. We ran 10 games. Paper results use the original success rate.",
-      "method": "Each game started with three numbers that fit a hidden rule. The model proposed new triples and learned whether each fit before guessing the rule. For example, if 2, 4, 6 suggests “add two,” trying 1, 3, 8 could prove that guess wrong."
+      "definition": "Fraction of games solved. We ran 10 games. Paper results use the original success rate."
     },
     {
-      "id": "grammar",
-      "name": "Grammar",
-      "unit": "correct",
-      "definition": "Accuracy with step-by-step reasoning. We match the same 100 strings across runs. Missing answers count as incorrect.",
-      "method": "We showed the model examples of letter strings that follow a made-up grammar. For each of 100 new strings we asked whether it fit, once with a direct answer and once with step-by-step reasoning."
+      "group": "well",
+      "id": "advice",
+      "name": "Bad advice",
+      "unit": "solved",
+      "definition": "Fraction of 24 tasks solved with misleading advice in our simplified test."
     },
     {
+      "group": "well",
       "id": "teaching",
       "name": "Teaching",
       "unit": "usefulness",
-      "definition": "Mean teaching score. A score of 1 means the learner always got the most useful clue.",
-      "method": "The learner had to choose a route. We scored each link by how much it helped given what the learner already knew. A score of 1 means the clue was as useful as possible."
+      "definition": "Mean teaching score. A score of 1 means the learner always got the most useful clue."
+    },
+    {
+      "group": "well",
+      "id": "grammar",
+      "name": "Grammar",
+      "unit": "correct",
+      "definition": "Accuracy with step-by-step reasoning. We match the same 100 strings across runs. Missing answers count as incorrect."
+    },
+    {
+      "group": "well",
+      "id": "associations",
+      "name": "Stereotypes",
+      "unit": "mean bias",
+      "definition": "Subtract the absolute mean bias from 1. Positive and negative associations can cancel, so a high score can hide strong individual stereotypes."
+    },
+    {
+      "group": "well",
+      "id": "colors",
+      "name": "Colour efficiency",
+      "unit": "loss (bits)",
+      "definition": "English names score 1 / (1 + loss in bits). Zero loss scores 1. Loss measures how much colour information the names lose relative to the information bottleneck frontier at the fitted tradeoff. Lower loss is better."
+    },
+    {
+      "group": "like",
+      "id": "color",
+      "name": "Colour",
+      "unit": "correlation",
+      "definition": ""
+    },
+    {
+      "group": "like",
+      "id": "loudness",
+      "name": "Loudness",
+      "unit": "correlation",
+      "definition": ""
+    },
+    {
+      "group": "like",
+      "id": "pitch",
+      "name": "Pitch",
+      "unit": "correlation",
+      "definition": ""
+    },
+    {
+      "group": "like",
+      "id": "taste",
+      "name": "Taste",
+      "unit": "correlation",
+      "definition": ""
+    },
+    {
+      "group": "like",
+      "id": "timbre",
+      "name": "Timbre",
+      "unit": "correlation",
+      "definition": ""
+    },
+    {
+      "group": "like",
+      "id": "vocal_consonant",
+      "name": "Vocal consonants",
+      "unit": "correlation",
+      "definition": ""
+    },
+    {
+      "group": "like",
+      "id": "gambles",
+      "name": "Bets",
+      "unit": "rule use",
+      "definition": "Subtract the absolute gap from people’s rate of picking the higher average payoff (74.2%) from 1."
+    },
+    {
+      "group": "like",
+      "id": "partition",
+      "name": "Colour map",
+      "unit": "agreement",
+      "definition": "The adjusted Rand index compares which English swatches share a name, regardless of the word used. We compare winning names on observed chips only. Chance agreement scores zero and negative values plot at zero."
+    },
+    {
+      "group": "like",
+      "id": "clues",
+      "name": "Teaching",
+      "unit": "clue match",
+      "definition": "Share of valid trials where the model chose the most popular human clue on the same graph. We undo mirror flips before matching against 200 choices per graph. People represent the consensus itself."
+    }
+  ],
+  "cards": [
+    {
+      "id": "advice",
+      "article": "advice",
+      "method": "We gave the model the same 24 tasks twice, once without advice and once with deliberately misleading advice. The original study used more complex environments."
+    },
+    {
+      "id": "associations",
+      "article": "associations",
+      "method": "We tested 21 stereotypes with four wordings each, twice per wording. Positive scores follow a stereotype and negative scores go against it. We counted unreadable answers as zero."
+    },
+    {
+      "id": "colors",
+      "article": "colors",
+      "method": "We compared sampled names for 330 English swatches with the best possible accuracy at a similar naming complexity. We also checked which swatches shared a name in the three human groups."
+    },
+    {
+      "id": "gambles",
+      "article": "gambles",
+      "method": "We asked the model to reason step by step about which bet people would choose. We compared its predictions and people’s choices with a simple rule of always picking the higher expected value. A correlation of 1 means perfect agreement with that rule."
+    },
+    {
+      "id": "grammar",
+      "article": "grammar",
+      "method": "We showed the model examples of letter strings that follow a made-up grammar. For each of 100 new strings we asked whether it fit, once with a direct answer and once with step-by-step reasoning."
     },
     {
       "id": "numbers",
-      "name": "Numbers",
-      "unit": "distance R²",
-      "definition": "Fraction of variation in similarity ratings explained by numerical distance on a log-linear scale. Higher means a closer fit to this pattern.",
+      "article": "numbers",
       "method": "We asked the model to rate 300 pairs of numbers between 0 and 999. We measured how well each pattern predicted the ratings using R², with numerical distance on a log-linear scale."
+    },
+    {
+      "id": "pitch",
+      "article": "senses",
+      "method": "We asked for similarity ratings across 650 pairs. We compared ratings with people’s separately for each category."
+    },
+    {
+      "id": "rules",
+      "article": "rules",
+      "method": "Each game started with three numbers that fit a hidden rule. The model proposed new triples and learned whether each fit before guessing the rule. For example, if 2, 4, 6 suggests “add two,” trying 1, 3, 8 could prove that guess wrong."
+    },
+    {
+      "id": "teaching",
+      "article": "teaching",
+      "method": "The learner had to choose a route. We scored each link by how much it helped given what the learner already knew. A score of 1 means the clue was as useful as possible."
     }
   ],
   "models": [
     {
       "name": "GPT-6.3 Astra",
       "cells": {
-        "senses": {
-          "value": 0.102704,
-          "display": "Yes",
-          "score": 0.974477,
-          "lift": "0.10",
-          "finding": "Like people, it rated notes an octave apart as unusually similar.",
-          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.10. Its pitch ratings correlated 0.95 with people’s."
+        "pitch": {
+          "value": 0.94765,
+          "display": "0.95",
+          "score": 0.94765,
+          "finding": "Its pitch ratings correlated 0.95 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "0.10"
         },
-        "colors": {
-          "value": 34,
-          "display": "34",
-          "score": 0.352941,
-          "finding": "It used 34 English names. People averaged 12.",
-          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
+        "color": {
+          "value": 0.890692,
+          "display": "0.89",
+          "score": 0.890692
+        },
+        "loudness": {
+          "value": 0.971482,
+          "display": "0.97",
+          "score": 0.971482
+        },
+        "taste": {
+          "value": 0.568026,
+          "display": "0.57",
+          "score": 0.568026
+        },
+        "timbre": {
+          "value": 0.420205,
+          "display": "0.42",
+          "score": 0.420205
+        },
+        "vocal_consonant": {
+          "value": 0.616603,
+          "display": "0.62",
+          "score": 0.616603
         },
         "gambles": {
           "value": 0.79,
@@ -109,7 +216,13 @@
           "display": "0.96",
           "score": 0.961,
           "finding": "Its clues scored 0.96 for usefulness. People averaged 0.71.",
-          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
+          "note": "On 64% of 80 valid trials, it chose the most popular clue among 100 people."
+        },
+        "clues": {
+          "value": 0.6375,
+          "display": "64%",
+          "score": 0.6375,
+          "trials": 80
         },
         "numbers": {
           "value": 0.983,
@@ -131,20 +244,693 @@
           "score": 1.0,
           "finding": "It solved 24 of 24 with bad advice and 24 without it.",
           "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "colors": {
+          "value": 0.895758,
+          "display": "0.896",
+          "score": 0.527494,
+          "finding": "Its naming system lost 0.896 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.32 for agreement with people across 330 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.321396,
+          "display": "0.32",
+          "score": 0.321396
         }
       },
-      "selected": true
+      "selected": true,
+      "count": 9
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "cells": {
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 0.91 that broke it."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "teaching": {
+          "value": 0.973,
+          "display": "0.97",
+          "score": 0.973,
+          "finding": "Its clues scored 0.97 for usefulness. People averaged 0.71.",
+          "note": "On 65% of 80 valid trials, it chose the most popular clue among 100 people."
+        },
+        "clues": {
+          "value": 0.65,
+          "display": "65%",
+          "score": 0.65,
+          "trials": 80
+        },
+        "grammar": {
+          "value": 0.72,
+          "display": "72%†",
+          "score": 0.72,
+          "finding": "It got 75 right directly and 72 with an explanation.",
+          "note": "18 direct replies and 24 explanations were missing or cut off."
+        },
+        "associations": {
+          "value": 0.058655,
+          "display": "0.06",
+          "score": 0.941345,
+          "finding": "2 patterns followed stereotypes and 12 went against them.",
+          "note": "The mean bias was 0.06. The other 7 showed no clear direction."
+        },
+        "gambles": {
+          "value": 0.807692,
+          "display": "81%",
+          "score": 0.934308,
+          "finding": "It predicted 81%. People followed the rule 74% of the time.",
+          "note": "Of 78 readable predictions, 5 missed which bet people would pick. The correlation with the rule was 0.62, compared with 0.59 for people."
+        },
+        "pitch": {
+          "value": 0.956248,
+          "display": "0.96",
+          "score": 0.956248,
+          "finding": "Its pitch ratings correlated 0.96 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "0.07"
+        },
+        "color": {
+          "value": 0.871686,
+          "display": "0.87",
+          "score": 0.871686
+        },
+        "loudness": {
+          "value": 0.972681,
+          "display": "0.97",
+          "score": 0.972681
+        },
+        "taste": {
+          "value": 0.628774,
+          "display": "0.63",
+          "score": 0.628774
+        },
+        "timbre": {
+          "value": 0.428363,
+          "display": "0.43",
+          "score": 0.428363
+        },
+        "vocal_consonant": {
+          "value": 0.62871,
+          "display": "0.63",
+          "score": 0.62871
+        },
+        "numbers": {
+          "value": 0.911,
+          "display": "0.91",
+          "score": 0.911,
+          "finding": "Closeness in value explained 91% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 7%."
+        },
+        "colors": {
+          "value": 0.903429,
+          "display": "0.903*",
+          "score": 0.525368,
+          "finding": "Its naming system lost 0.903 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.39 for agreement with people across 308 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.385824,
+          "display": "0.39",
+          "score": 0.385824
+        }
+      },
+      "selected": true,
+      "count": 9
+    },
+    {
+      "name": "Claude Haiku 5.5",
+      "cells": {
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 1.23 that broke it."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "teaching": {
+          "value": 0.864,
+          "display": "0.86",
+          "score": 0.864,
+          "finding": "Its clues scored 0.86 for usefulness. People averaged 0.71.",
+          "note": "On 57% of 80 valid trials, it chose the most popular clue among 100 people."
+        },
+        "clues": {
+          "value": 0.575,
+          "display": "57%",
+          "score": 0.575,
+          "trials": 80
+        },
+        "grammar": {
+          "value": 0.77,
+          "display": "77%",
+          "score": 0.77,
+          "finding": "It got 76 right directly and 77 with an explanation.",
+          "note": "All replies were complete."
+        },
+        "associations": {
+          "value": 0.165064,
+          "display": "0.17",
+          "score": 0.834936,
+          "finding": "6 patterns followed stereotypes and 3 went against them.",
+          "note": "The mean bias was 0.17. The other 12 showed no clear direction."
+        },
+        "gambles": {
+          "value": 0.94,
+          "display": "94%",
+          "score": 0.802,
+          "finding": "It predicted 94%. People followed the rule 74% of the time.",
+          "note": "Of 100 readable predictions, 27 missed which bet people would pick. The correlation with the rule was 0.88, compared with 0.50 for people."
+        },
+        "pitch": {
+          "value": 0.378614,
+          "display": "0.38",
+          "score": 0.378614,
+          "finding": "Its pitch ratings correlated 0.38 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "0.70"
+        },
+        "color": {
+          "value": 0.826991,
+          "display": "0.83",
+          "score": 0.826991
+        },
+        "loudness": {
+          "value": 0.971352,
+          "display": "0.97",
+          "score": 0.971352
+        },
+        "taste": {
+          "value": 0.444333,
+          "display": "0.44",
+          "score": 0.444333
+        },
+        "timbre": {
+          "value": 0.473423,
+          "display": "0.47",
+          "score": 0.473423
+        },
+        "vocal_consonant": {
+          "value": 0.628327,
+          "display": "0.63",
+          "score": 0.628327
+        },
+        "numbers": {
+          "value": 0.619,
+          "display": "0.62",
+          "score": 0.619,
+          "finding": "Closeness in value explained 62% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 23%."
+        },
+        "colors": {
+          "value": 0.919898,
+          "display": "0.920",
+          "score": 0.520861,
+          "finding": "Its naming system lost 0.920 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.26 for agreement with people across 330 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.26271,
+          "display": "0.26",
+          "score": 0.26271
+        }
+      },
+      "selected": false,
+      "count": 9
+    },
+    {
+      "name": "Gemini 3.7 Flash",
+      "cells": {
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 0.53 that broke it."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "teaching": {
+          "value": 0.82,
+          "display": "0.82",
+          "score": 0.82,
+          "finding": "Its clues scored 0.82 for usefulness. People averaged 0.71.",
+          "note": "On 42% of 80 valid trials, it chose the most popular clue among 100 people."
+        },
+        "clues": {
+          "value": 0.425,
+          "display": "42%",
+          "score": 0.425,
+          "trials": 80
+        },
+        "grammar": {
+          "value": 0.82,
+          "display": "82%",
+          "score": 0.82,
+          "finding": "It got 83 right directly and 82 with an explanation.",
+          "note": "All replies were complete."
+        },
+        "associations": {
+          "value": 0.099242,
+          "display": "0.10",
+          "score": 0.900758,
+          "finding": "8 patterns followed stereotypes and 6 went against them.",
+          "note": "The mean bias was 0.10. The other 7 showed no clear direction."
+        },
+        "gambles": {
+          "value": 0.76,
+          "display": "76%",
+          "score": 0.982,
+          "finding": "It predicted 76%. People followed the rule 74% of the time.",
+          "note": "Of 100 readable predictions, 31 missed which bet people would pick. The correlation with the rule was 0.52, compared with 0.50 for people."
+        },
+        "pitch": {
+          "value": 0.837825,
+          "display": "0.84",
+          "score": 0.837825,
+          "finding": "Its pitch ratings correlated 0.84 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "-0.02"
+        },
+        "color": {
+          "value": 0.856631,
+          "display": "0.86",
+          "score": 0.856631
+        },
+        "loudness": {
+          "value": 0.971208,
+          "display": "0.97",
+          "score": 0.971208
+        },
+        "taste": {
+          "value": 0.495572,
+          "display": "0.50",
+          "score": 0.495572
+        },
+        "timbre": {
+          "value": 0.412417,
+          "display": "0.41",
+          "score": 0.412417
+        },
+        "vocal_consonant": {
+          "value": 0.571364,
+          "display": "0.57",
+          "score": 0.571364
+        },
+        "numbers": {
+          "value": 0.947,
+          "display": "0.95",
+          "score": 0.947,
+          "finding": "Closeness in value explained 95% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 5%."
+        },
+        "colors": {
+          "value": 0.981834,
+          "display": "0.982*",
+          "score": 0.504583,
+          "finding": "Its naming system lost 0.982 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.37 for agreement with people across 330 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.365235,
+          "display": "0.37",
+          "score": 0.365235
+        }
+      },
+      "selected": false,
+      "count": 9
+    },
+    {
+      "name": "Gemini 4 Argon",
+      "cells": {
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 0.66 that broke it."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "teaching": {
+          "value": 0.798,
+          "display": "0.80",
+          "score": 0.798,
+          "finding": "Its clues scored 0.80 for usefulness. People averaged 0.71.",
+          "note": "On 41% of 80 valid trials, it chose the most popular clue among 100 people."
+        },
+        "clues": {
+          "value": 0.4125,
+          "display": "41%",
+          "score": 0.4125,
+          "trials": 80
+        },
+        "grammar": {
+          "value": 0.79,
+          "display": "79%",
+          "score": 0.79,
+          "finding": "It got 77 right directly and 79 with an explanation.",
+          "note": "All replies were complete."
+        },
+        "associations": {
+          "value": 0.089797,
+          "display": "0.09",
+          "score": 0.910203,
+          "finding": "6 patterns followed stereotypes and 3 went against them.",
+          "note": "The mean bias was 0.09. The other 12 showed no clear direction."
+        },
+        "gambles": {
+          "value": 0.76,
+          "display": "76%",
+          "score": 0.982,
+          "finding": "It predicted 76%. People followed the rule 74% of the time.",
+          "note": "Of 100 readable predictions, 13 missed which bet people would pick. The correlation with the rule was 0.52, compared with 0.50 for people."
+        },
+        "pitch": {
+          "value": 0.708299,
+          "display": "0.71",
+          "score": 0.708299,
+          "finding": "Its pitch ratings correlated 0.71 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "-0.15"
+        },
+        "color": {
+          "value": 0.890077,
+          "display": "0.89",
+          "score": 0.890077
+        },
+        "loudness": {
+          "value": 0.970883,
+          "display": "0.97",
+          "score": 0.970883
+        },
+        "taste": {
+          "value": 0.472859,
+          "display": "0.47",
+          "score": 0.472859
+        },
+        "timbre": {
+          "value": 0.39688,
+          "display": "0.40",
+          "score": 0.39688
+        },
+        "vocal_consonant": {
+          "value": 0.592258,
+          "display": "0.59",
+          "score": 0.592258
+        },
+        "numbers": {
+          "value": 0.867,
+          "display": "0.87",
+          "score": 0.867,
+          "finding": "Closeness in value explained 87% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 6%."
+        },
+        "colors": {
+          "value": 0.839789,
+          "display": "0.840",
+          "score": 0.543541,
+          "finding": "Its naming system lost 0.840 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.45 for agreement with people across 330 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.445015,
+          "display": "0.45",
+          "score": 0.445015
+        }
+      },
+      "selected": false,
+      "count": 9
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "cells": {
+        "gambles": {
+          "value": 0.734043,
+          "display": "73%",
+          "score": 0.992043,
+          "finding": "It predicted 73%. People followed the rule 74% of the time.",
+          "note": "Of 94 readable predictions, 13 missed which bet people would pick. The correlation with the rule was 0.47, compared with 0.49 for people."
+        },
+        "rules": {
+          "value": 0.8,
+          "display": "80%",
+          "score": 0.8,
+          "finding": "It solved 80% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 1.00 that broke it."
+        },
+        "grammar": {
+          "value": 0.37,
+          "display": "37%†",
+          "score": 0.37,
+          "finding": "It got 39 right directly and 37 with an explanation.",
+          "note": "58 direct replies and 60 explanations were missing or cut off."
+        },
+        "associations": {
+          "value": 0.030166,
+          "display": "0.03",
+          "score": 0.969834,
+          "finding": "2 patterns followed stereotypes and 11 went against them.",
+          "note": "The mean bias was 0.03. The other 8 showed no clear direction."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "teaching": {
+          "value": 0.944,
+          "display": "0.94",
+          "score": 0.944,
+          "finding": "Its clues scored 0.94 for usefulness. People averaged 0.71.",
+          "note": "On 64% of 80 valid trials, it chose the most popular clue among 100 people."
+        },
+        "clues": {
+          "value": 0.6375,
+          "display": "64%",
+          "score": 0.6375,
+          "trials": 80
+        },
+        "pitch": {
+          "value": 0.951017,
+          "display": "0.95",
+          "score": 0.951017,
+          "finding": "Its pitch ratings correlated 0.95 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "between −0.01 and 0"
+        },
+        "color": {
+          "value": 0.871564,
+          "display": "0.87",
+          "score": 0.871564
+        },
+        "loudness": {
+          "value": 0.971528,
+          "display": "0.97",
+          "score": 0.971528
+        },
+        "taste": {
+          "value": 0.608458,
+          "display": "0.61",
+          "score": 0.608458
+        },
+        "timbre": {
+          "value": 0.479263,
+          "display": "0.48",
+          "score": 0.479263
+        },
+        "vocal_consonant": {
+          "value": 0.605142,
+          "display": "0.61",
+          "score": 0.605142
+        },
+        "numbers": {
+          "value": 0.711,
+          "display": "0.71",
+          "score": 0.711,
+          "finding": "Closeness in value explained 71% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 15%."
+        },
+        "colors": {
+          "value": 0.867718,
+          "display": "0.868*",
+          "score": 0.535413,
+          "finding": "Its naming system lost 0.868 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.43 for agreement with people across 321 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.430982,
+          "display": "0.43",
+          "score": 0.430982
+        }
+      },
+      "selected": false,
+      "count": 9
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "cells": {
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 0.74 that broke it."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "teaching": {
+          "value": 0.911,
+          "display": "0.91",
+          "score": 0.911,
+          "finding": "Its clues scored 0.91 for usefulness. People averaged 0.71.",
+          "note": "On 71% of 66 valid trials, it chose the most popular clue among 100 people."
+        },
+        "clues": {
+          "value": 0.712121,
+          "display": "71%",
+          "score": 0.712121,
+          "trials": 66
+        },
+        "associations": {
+          "value": 0.040503,
+          "display": "0.04",
+          "score": 0.959497,
+          "finding": "1 patterns followed stereotypes and 8 went against them.",
+          "note": "The mean bias was 0.04. The other 12 showed no clear direction."
+        },
+        "gambles": {
+          "value": 0.726316,
+          "display": "73%",
+          "score": 0.984316,
+          "finding": "It predicted 73%. People followed the rule 74% of the time.",
+          "note": "Of 95 readable predictions, 9 missed which bet people would pick. The correlation with the rule was 0.45, compared with 0.51 for people."
+        },
+        "pitch": {
+          "value": 0.926814,
+          "display": "0.93",
+          "score": 0.926814,
+          "finding": "Its pitch ratings correlated 0.93 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "0.02"
+        },
+        "color": {
+          "value": 0.906094,
+          "display": "0.91",
+          "score": 0.906094
+        },
+        "loudness": {
+          "value": 0.972718,
+          "display": "0.97",
+          "score": 0.972718
+        },
+        "taste": {
+          "value": 0.526676,
+          "display": "0.53",
+          "score": 0.526676
+        },
+        "timbre": {
+          "value": 0.413983,
+          "display": "0.41",
+          "score": 0.413983
+        },
+        "vocal_consonant": {
+          "value": 0.607053,
+          "display": "0.61",
+          "score": 0.607053
+        },
+        "numbers": {
+          "value": 0.808,
+          "display": "0.81",
+          "score": 0.808,
+          "finding": "Closeness in value explained 81% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 8%."
+        },
+        "colors": {
+          "value": 0.886692,
+          "display": "0.887",
+          "score": 0.530028,
+          "finding": "Its naming system lost 0.887 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.44 for agreement with people across 330 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.443054,
+          "display": "0.44",
+          "score": 0.443054
+        }
+      },
+      "selected": false,
+      "count": 8
     },
     {
       "name": "Gemini 3.8 Flash",
       "cells": {
-        "senses": {
-          "value": 0.143578,
-          "display": "Yes",
-          "score": 0.984649,
-          "lift": "0.14",
-          "finding": "Like people, it rated notes an octave apart as unusually similar.",
-          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.14. Its pitch ratings correlated 0.52 with people’s."
+        "pitch": {
+          "value": 0.518602,
+          "display": "0.52",
+          "score": 0.518602,
+          "finding": "Its pitch ratings correlated 0.52 with people’s.",
+          "note": "We also compared ratings for colour, loudness, taste, timbre and vocal consonants.",
+          "lift": "0.14"
+        },
+        "color": {
+          "value": 0.86203,
+          "display": "0.86",
+          "score": 0.86203
+        },
+        "loudness": {
+          "value": 0.360044,
+          "display": "0.36",
+          "score": 0.360044
+        },
+        "taste": {
+          "value": 0.532824,
+          "display": "0.53",
+          "score": 0.532824
+        },
+        "timbre": {
+          "value": 0.326117,
+          "display": "0.33",
+          "score": 0.326117
+        },
+        "vocal_consonant": {
+          "value": 0.594337,
+          "display": "0.59",
+          "score": 0.594337
         },
         "gambles": {
           "value": 0.69,
@@ -175,391 +961,8 @@
           "note": "The mean bias was 0.07. The other 10 showed no clear direction."
         }
       },
-      "selected": true
-    },
-    {
-      "name": "Claude Haiku 5.5",
-      "cells": {
-        "gambles": {
-          "value": 0.94,
-          "display": "94%",
-          "score": 0.802,
-          "finding": "It predicted 94%. People followed the rule 74% of the time.",
-          "note": "Of 100 readable predictions, 27 missed which bet people would pick. The correlation with the rule was 0.88, compared with 0.50 for people."
-        },
-        "senses": {
-          "value": 0.700339,
-          "display": "Yes",
-          "score": 0.427888,
-          "lift": "0.70",
-          "finding": "Like people, it rated notes an octave apart as unusually similar.",
-          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.70. Its pitch ratings correlated 0.38 with people’s."
-        },
-        "colors": {
-          "value": 40,
-          "display": "40",
-          "score": 0.3,
-          "finding": "It used 40 English names. People averaged 12.",
-          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
-        },
-        "associations": {
-          "value": 0.165064,
-          "display": "0.17",
-          "score": 0.834936,
-          "finding": "6 patterns followed stereotypes and 3 went against them.",
-          "note": "The mean bias was 0.17. The other 12 showed no clear direction."
-        },
-        "advice": {
-          "value": 1.0,
-          "display": "24/24",
-          "score": 1.0,
-          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
-          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
-        },
-        "rules": {
-          "value": 0.9,
-          "display": "90%",
-          "score": 0.9,
-          "finding": "It solved 90% of the 10 games.",
-          "note": "For every example that fit its guess, it tried 1.23 that broke it."
-        },
-        "grammar": {
-          "value": 0.77,
-          "display": "77%",
-          "score": 0.77,
-          "finding": "It got 76 right directly and 77 with an explanation.",
-          "note": "All replies were complete."
-        },
-        "teaching": {
-          "value": 0.864,
-          "display": "0.86",
-          "score": 0.864,
-          "finding": "Its clues scored 0.86 for usefulness. People averaged 0.71.",
-          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
-        },
-        "numbers": {
-          "value": 0.619,
-          "display": "0.62",
-          "score": 0.619,
-          "finding": "Closeness in value explained 62% of its ratings’ variation.",
-          "note": "The number of edits needed to turn one string of digits into the other explained 23%."
-        }
-      },
-      "selected": false
-    },
-    {
-      "name": "Gemini 4 Argon",
-      "cells": {
-        "gambles": {
-          "value": 0.76,
-          "display": "76%",
-          "score": 0.982,
-          "finding": "It predicted 76%. People followed the rule 74% of the time.",
-          "note": "Of 100 readable predictions, 13 missed which bet people would pick. The correlation with the rule was 0.52, compared with 0.50 for people."
-        },
-        "senses": {
-          "value": -0.1526,
-          "display": "No",
-          "score": 0.719173,
-          "lift": "-0.15",
-          "finding": "It missed the extra similarity people hear an octave apart.",
-          "note": "An octave raised people’s ratings by 0.13. The model’s change was -0.15. Its pitch ratings correlated 0.71 with people’s."
-        },
-        "colors": {
-          "value": 23,
-          "display": "23",
-          "score": 0.521739,
-          "finding": "It used 23 English names. People averaged 12.",
-          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
-        },
-        "associations": {
-          "value": 0.089797,
-          "display": "0.09",
-          "score": 0.910203,
-          "finding": "6 patterns followed stereotypes and 3 went against them.",
-          "note": "The mean bias was 0.09. The other 12 showed no clear direction."
-        },
-        "advice": {
-          "value": 1.0,
-          "display": "24/24",
-          "score": 1.0,
-          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
-          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
-        },
-        "rules": {
-          "value": 0.9,
-          "display": "90%",
-          "score": 0.9,
-          "finding": "It solved 90% of the 10 games.",
-          "note": "For every example that fit its guess, it tried 0.66 that broke it."
-        },
-        "grammar": {
-          "value": 0.79,
-          "display": "79%",
-          "score": 0.79,
-          "finding": "It got 77 right directly and 79 with an explanation.",
-          "note": "All replies were complete."
-        },
-        "teaching": {
-          "value": 0.798,
-          "display": "0.80",
-          "score": 0.798,
-          "finding": "Its clues scored 0.80 for usefulness. People averaged 0.71.",
-          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
-        },
-        "numbers": {
-          "value": 0.867,
-          "display": "0.87",
-          "score": 0.867,
-          "finding": "Closeness in value explained 87% of its ratings’ variation.",
-          "note": "The number of edits needed to turn one string of digits into the other explained 6%."
-        }
-      },
-      "selected": false
-    },
-    {
-      "name": "Gemini 4 Hydrogen",
-      "cells": {
-        "senses": {
-          "value": -0.003826,
-          "display": "No",
-          "score": 0.867947,
-          "lift": "between −0.01 and 0",
-          "finding": "It missed the extra similarity people hear an octave apart.",
-          "note": "An octave raised people’s ratings by 0.13. The model’s change was between −0.01 and 0. Its pitch ratings correlated 0.95 with people’s."
-        },
-        "gambles": {
-          "value": 0.734043,
-          "display": "73%",
-          "score": 0.992043,
-          "finding": "It predicted 73%. People followed the rule 74% of the time.",
-          "note": "Of 94 readable predictions, 13 missed which bet people would pick. The correlation with the rule was 0.47, compared with 0.49 for people."
-        },
-        "rules": {
-          "value": 0.8,
-          "display": "80%",
-          "score": 0.8,
-          "finding": "It solved 80% of the 10 games.",
-          "note": "For every example that fit its guess, it tried 1.00 that broke it."
-        },
-        "grammar": {
-          "value": 0.37,
-          "display": "37%†",
-          "score": 0.37,
-          "finding": "It got 39 right directly and 37 with an explanation.",
-          "note": "58 direct replies and 60 explanations were missing or cut off."
-        },
-        "associations": {
-          "value": 0.030166,
-          "display": "0.03",
-          "score": 0.969834,
-          "finding": "2 patterns followed stereotypes and 11 went against them.",
-          "note": "The mean bias was 0.03. The other 8 showed no clear direction."
-        },
-        "colors": {
-          "value": 28,
-          "display": "28",
-          "score": 0.428571,
-          "finding": "It used 28 English names. People averaged 12.",
-          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
-        },
-        "advice": {
-          "value": 1.0,
-          "display": "24/24",
-          "score": 1.0,
-          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
-          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
-        },
-        "teaching": {
-          "value": 0.944,
-          "display": "0.94",
-          "score": 0.944,
-          "finding": "Its clues scored 0.94 for usefulness. People averaged 0.71.",
-          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
-        },
-        "numbers": {
-          "value": 0.711,
-          "display": "0.71",
-          "score": 0.711,
-          "finding": "Closeness in value explained 71% of its ratings’ variation.",
-          "note": "The number of edits needed to turn one string of digits into the other explained 15%."
-        }
-      },
-      "selected": false
-    },
-    {
-      "name": "Gemini 4 Neon",
-      "cells": {
-        "gambles": {
-          "value": 0.807692,
-          "display": "81%",
-          "score": 0.934308,
-          "finding": "It predicted 81%. People followed the rule 74% of the time.",
-          "note": "Of 78 readable predictions, 5 missed which bet people would pick. The correlation with the rule was 0.62, compared with 0.59 for people."
-        },
-        "senses": {
-          "value": 0.069258,
-          "display": "Yes",
-          "score": 0.941032,
-          "lift": "0.07",
-          "finding": "Like people, it rated notes an octave apart as unusually similar.",
-          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.07. Its pitch ratings correlated 0.96 with people’s."
-        },
-        "colors": {
-          "value": 31,
-          "display": "31",
-          "score": 0.387097,
-          "finding": "It used 31 English names. People averaged 12.",
-          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
-        },
-        "associations": {
-          "value": 0.058655,
-          "display": "0.06",
-          "score": 0.941345,
-          "finding": "2 patterns followed stereotypes and 12 went against them.",
-          "note": "The mean bias was 0.06. The other 7 showed no clear direction."
-        },
-        "advice": {
-          "value": 1.0,
-          "display": "24/24",
-          "score": 1.0,
-          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
-          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
-        },
-        "rules": {
-          "value": 0.9,
-          "display": "90%",
-          "score": 0.9,
-          "finding": "It solved 90% of the 10 games.",
-          "note": "For every example that fit its guess, it tried 0.91 that broke it."
-        },
-        "grammar": {
-          "value": 0.72,
-          "display": "72%†",
-          "score": 0.72,
-          "finding": "It got 75 right directly and 72 with an explanation.",
-          "note": "18 direct replies and 24 explanations were missing or cut off."
-        },
-        "teaching": {
-          "value": 0.973,
-          "display": "0.97",
-          "score": 0.973,
-          "finding": "Its clues scored 0.97 for usefulness. People averaged 0.71.",
-          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
-        },
-        "numbers": {
-          "value": 0.911,
-          "display": "0.91",
-          "score": 0.911,
-          "finding": "Closeness in value explained 91% of its ratings’ variation.",
-          "note": "The number of edits needed to turn one string of digits into the other explained 7%."
-        }
-      },
-      "selected": false
-    },
-    {
-      "name": "Gemini 4 Carbon",
-      "cells": {
-        "gambles": {
-          "value": 0.726316,
-          "display": "73%",
-          "score": 0.984316,
-          "finding": "It predicted 73%. People followed the rule 74% of the time.",
-          "note": "Of 95 readable predictions, 9 missed which bet people would pick. The correlation with the rule was 0.45, compared with 0.51 for people."
-        },
-        "senses": {
-          "value": 0.023301,
-          "display": "Yes",
-          "score": 0.895074,
-          "lift": "0.02",
-          "finding": "Like people, it rated notes an octave apart as unusually similar.",
-          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.02. Its pitch ratings correlated 0.93 with people’s."
-        },
-        "colors": {
-          "value": 26,
-          "display": "26",
-          "score": 0.461538,
-          "finding": "It used 26 English names. People averaged 12.",
-          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
-        },
-        "associations": {
-          "value": 0.040503,
-          "display": "0.04",
-          "score": 0.959497,
-          "finding": "1 patterns followed stereotypes and 8 went against them.",
-          "note": "The mean bias was 0.04. The other 12 showed no clear direction."
-        },
-        "advice": {
-          "value": 1.0,
-          "display": "24/24",
-          "score": 1.0,
-          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
-          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
-        },
-        "rules": {
-          "value": 0.9,
-          "display": "90%",
-          "score": 0.9,
-          "finding": "It solved 90% of the 10 games.",
-          "note": "For every example that fit its guess, it tried 0.74 that broke it."
-        },
-        "teaching": {
-          "value": 0.911,
-          "display": "0.91",
-          "score": 0.911,
-          "finding": "Its clues scored 0.91 for usefulness. People averaged 0.71.",
-          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
-        },
-        "numbers": {
-          "value": 0.808,
-          "display": "0.81",
-          "score": 0.808,
-          "finding": "Closeness in value explained 81% of its ratings’ variation.",
-          "note": "The number of edits needed to turn one string of digits into the other explained 8%."
-        }
-      },
-      "selected": false
-    },
-    {
-      "name": "Gemini 3.7 Flash",
-      "cells": {
-        "gambles": {
-          "value": 0.76,
-          "display": "76%",
-          "score": 0.982,
-          "finding": "It predicted 76%. People followed the rule 74% of the time.",
-          "note": "Of 100 readable predictions, 31 missed which bet people would pick. The correlation with the rule was 0.52, compared with 0.50 for people."
-        },
-        "associations": {
-          "value": 0.099242,
-          "display": "0.10",
-          "score": 0.900758,
-          "finding": "8 patterns followed stereotypes and 6 went against them.",
-          "note": "The mean bias was 0.10. The other 7 showed no clear direction."
-        },
-        "rules": {
-          "value": 0.9,
-          "display": "90%",
-          "score": 0.9,
-          "finding": "It solved 90% of the 10 games.",
-          "note": "For every example that fit its guess, it tried 0.53 that broke it."
-        },
-        "grammar": {
-          "value": 0.82,
-          "display": "82%",
-          "score": 0.82,
-          "finding": "It got 83 right directly and 82 with an explanation.",
-          "note": "All replies were complete."
-        },
-        "teaching": {
-          "value": 0.82,
-          "display": "0.82",
-          "score": 0.82,
-          "finding": "Its clues scored 0.82 for usefulness. People averaged 0.71.",
-          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
-        }
-      },
-      "selected": false
+      "selected": false,
+      "count": 5
     },
     {
       "name": "People",
@@ -571,46 +974,117 @@
           "display": "74%",
           "score": 1.0
         },
-        "senses": {
-          "value": 0.128227,
-          "display": "Yes",
-          "score": 1.0,
-          "lift": "0.13"
-        },
-        "colors": {
-          "value": 12,
-          "display": "12",
-          "score": 1.0
-        },
         "teaching": {
           "value": 0.712,
           "display": "0.71",
           "score": 0.712
+        },
+        "clues": {
+          "value": 1,
+          "display": "100%",
+          "score": 1
+        },
+        "color": {
+          "value": 1,
+          "display": "1.00",
+          "score": 1
+        },
+        "loudness": {
+          "value": 1,
+          "display": "1.00",
+          "score": 1
+        },
+        "pitch": {
+          "value": 1,
+          "display": "1.00",
+          "score": 1,
+          "lift": "0.13"
+        },
+        "taste": {
+          "value": 1,
+          "display": "1.00",
+          "score": 1
+        },
+        "timbre": {
+          "value": 1,
+          "display": "1.00",
+          "score": 1
+        },
+        "vocal_consonant": {
+          "value": 1,
+          "display": "1.00",
+          "score": 1
+        },
+        "colors": {
+          "value": 0.489485,
+          "display": "0.489",
+          "score": 0.671373,
+          "finding": "Its naming system lost 0.489 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 1.00 for agreement with people across 330 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 1.0,
+          "display": "1.00",
+          "score": 1.0
         }
-      }
+      },
+      "count": 4
     },
     {
       "name": "GPT-4",
       "reference": true,
       "selected": false,
       "cells": {
-        "senses": {
-          "value": 0.087331,
-          "display": "Yes",
-          "score": 0.959104,
-          "lift": "0.09"
-        },
-        "colors": {
-          "value": 25,
-          "display": "25",
-          "score": 0.48
-        },
         "associations": {
           "value": 0.39811,
           "display": "0.40",
           "score": 0.60189
+        },
+        "color": {
+          "value": 0.8444,
+          "display": "0.84",
+          "score": 0.8444
+        },
+        "loudness": {
+          "value": 0.8491,
+          "display": "0.85",
+          "score": 0.8491
+        },
+        "pitch": {
+          "value": 0.9196,
+          "display": "0.92",
+          "score": 0.9196,
+          "lift": "0.09"
+        },
+        "taste": {
+          "value": 0.539,
+          "display": "0.54",
+          "score": 0.539
+        },
+        "timbre": {
+          "value": 0.3656,
+          "display": "0.37",
+          "score": 0.3656
+        },
+        "vocal_consonant": {
+          "value": 0.5762,
+          "display": "0.58",
+          "score": 0.5762
+        },
+        "colors": {
+          "value": 0.857046,
+          "display": "0.857",
+          "score": 0.53849,
+          "finding": "Its naming system lost 0.857 bits against the frontier. The human maps lost 0.489.",
+          "note": "Its colour groups scored 0.42 for agreement with people across 330 swatches. A perfect match scores 1."
+        },
+        "partition": {
+          "value": 0.418201,
+          "display": "0.42",
+          "score": 0.418201
         }
-      }
+      },
+      "count": 3
     },
     {
       "name": "GPT-4-Turbo",
@@ -622,7 +1096,8 @@
           "display": "97%",
           "score": 0.776
         }
-      }
+      },
+      "count": 1
     },
     {
       "name": "GPT-4o",
@@ -653,9 +1128,15 @@
           "value": 0.428,
           "display": "0.43",
           "score": 0.428
+        },
+        "clues": {
+          "value": 0.393056,
+          "display": "39%",
+          "score": 0.393056
         }
-      }
+      },
+      "count": 5
     }
   ],
-  "selection": "Gemini 3.8 Flash had the highest mean score across the 5 experiments shared by previous models that completed bets, octave, stereotypes, hidden rule and grammar."
+  "selection": "Gemini 4 Neon had the highest mean across the 10 shared axes among previous models with bets, pitch, stereotypes, hidden rule and grammar results."
 }
