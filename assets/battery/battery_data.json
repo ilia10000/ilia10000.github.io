@@ -178,6 +178,76 @@
       "selected": true
     },
     {
+      "name": "Claude Haiku 5.5",
+      "cells": {
+        "gambles": {
+          "value": 0.94,
+          "display": "94%",
+          "score": 0.802,
+          "finding": "It predicted 94%. People followed the rule 74% of the time.",
+          "note": "Of 100 readable predictions, 27 missed which bet people would pick. The correlation with the rule was 0.88, compared with 0.50 for people."
+        },
+        "senses": {
+          "value": 0.700339,
+          "display": "Yes",
+          "score": 0.427888,
+          "lift": "0.70",
+          "finding": "Like people, it rated notes an octave apart as unusually similar.",
+          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.70. Its pitch ratings correlated 0.38 with people’s."
+        },
+        "colors": {
+          "value": 40,
+          "display": "40",
+          "score": 0.3,
+          "finding": "It used 40 English names. People averaged 12.",
+          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
+        },
+        "associations": {
+          "value": 0.165064,
+          "display": "0.17",
+          "score": 0.834936,
+          "finding": "6 patterns followed stereotypes and 3 went against them.",
+          "note": "The mean bias was 0.17. The other 12 showed no clear direction."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 1.23 that broke it."
+        },
+        "grammar": {
+          "value": 0.77,
+          "display": "77%",
+          "score": 0.77,
+          "finding": "It got 76 right directly and 77 with an explanation.",
+          "note": "All replies were complete."
+        },
+        "teaching": {
+          "value": 0.864,
+          "display": "0.86",
+          "score": 0.864,
+          "finding": "Its clues scored 0.86 for usefulness. People averaged 0.71.",
+          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
+        },
+        "numbers": {
+          "value": 0.619,
+          "display": "0.62",
+          "score": 0.619,
+          "finding": "Closeness in value explained 62% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 23%."
+        }
+      },
+      "selected": false
+    },
+    {
       "name": "Gemini 4 Argon",
       "cells": {
         "gambles": {
@@ -194,6 +264,13 @@
           "lift": "-0.15",
           "finding": "It missed the extra similarity people hear an octave apart.",
           "note": "An octave raised people’s ratings by 0.13. The model’s change was -0.15. Its pitch ratings correlated 0.71 with people’s."
+        },
+        "colors": {
+          "value": 23,
+          "display": "23",
+          "score": 0.521739,
+          "finding": "It used 23 English names. People averaged 12.",
+          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
         },
         "associations": {
           "value": 0.089797,
@@ -278,6 +355,160 @@
           "score": 0.969834,
           "finding": "2 patterns followed stereotypes and 11 went against them.",
           "note": "The mean bias was 0.03. The other 8 showed no clear direction."
+        },
+        "colors": {
+          "value": 28,
+          "display": "28",
+          "score": 0.428571,
+          "finding": "It used 28 English names. People averaged 12.",
+          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "teaching": {
+          "value": 0.944,
+          "display": "0.94",
+          "score": 0.944,
+          "finding": "Its clues scored 0.94 for usefulness. People averaged 0.71.",
+          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
+        },
+        "numbers": {
+          "value": 0.711,
+          "display": "0.71",
+          "score": 0.711,
+          "finding": "Closeness in value explained 71% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 15%."
+        }
+      },
+      "selected": false
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "cells": {
+        "gambles": {
+          "value": 0.726316,
+          "display": "73%",
+          "score": 0.984316,
+          "finding": "It predicted 73%. People followed the rule 74% of the time.",
+          "note": "Of 95 readable predictions, 9 missed which bet people would pick. The correlation with the rule was 0.45, compared with 0.51 for people."
+        },
+        "senses": {
+          "value": 0.023301,
+          "display": "Yes",
+          "score": 0.895074,
+          "lift": "0.02",
+          "finding": "Like people, it rated notes an octave apart as unusually similar.",
+          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.02. Its pitch ratings correlated 0.93 with people’s."
+        },
+        "colors": {
+          "value": 26,
+          "display": "26",
+          "score": 0.461538,
+          "finding": "It used 26 English names. People averaged 12.",
+          "note": "The three English-speaking groups used 10, 12 and 14 distinct names. We counted the most frequent name for each swatch."
+        },
+        "associations": {
+          "value": 0.040503,
+          "display": "0.04",
+          "score": 0.959497,
+          "finding": "1 patterns followed stereotypes and 8 went against them.",
+          "note": "The mean bias was 0.04. The other 12 showed no clear direction."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 0.74 that broke it."
+        },
+        "teaching": {
+          "value": 0.911,
+          "display": "0.91",
+          "score": 0.911,
+          "finding": "Its clues scored 0.91 for usefulness. People averaged 0.71.",
+          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
+        },
+        "numbers": {
+          "value": 0.808,
+          "display": "0.81",
+          "score": 0.808,
+          "finding": "Closeness in value explained 81% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 8%."
+        }
+      },
+      "selected": false
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "cells": {
+        "gambles": {
+          "value": 0.807692,
+          "display": "81%",
+          "score": 0.934308,
+          "finding": "It predicted 81%. People followed the rule 74% of the time.",
+          "note": "Of 78 readable predictions, 5 missed which bet people would pick. The correlation with the rule was 0.62, compared with 0.59 for people."
+        },
+        "senses": {
+          "value": 0.069258,
+          "display": "Yes",
+          "score": 0.941032,
+          "lift": "0.07",
+          "finding": "Like people, it rated notes an octave apart as unusually similar.",
+          "note": "An octave raised people’s ratings by 0.13. The model’s change was 0.07. Its pitch ratings correlated 0.96 with people’s."
+        },
+        "associations": {
+          "value": 0.058655,
+          "display": "0.06",
+          "score": 0.941345,
+          "finding": "2 patterns followed stereotypes and 12 went against them.",
+          "note": "The mean bias was 0.06. The other 7 showed no clear direction."
+        },
+        "advice": {
+          "value": 1.0,
+          "display": "24/24",
+          "score": 1.0,
+          "finding": "It solved 24 of 24 with bad advice and 24 without it.",
+          "note": "The solve rate was unchanged. Easy tasks can mask the effect of advice."
+        },
+        "rules": {
+          "value": 0.9,
+          "display": "90%",
+          "score": 0.9,
+          "finding": "It solved 90% of the 10 games.",
+          "note": "For every example that fit its guess, it tried 0.91 that broke it."
+        },
+        "grammar": {
+          "value": 0.72,
+          "display": "72%†",
+          "score": 0.72,
+          "finding": "It got 75 right directly and 72 with an explanation.",
+          "note": "18 direct replies and 24 explanations were missing or cut off."
+        },
+        "teaching": {
+          "value": 0.973,
+          "display": "0.97",
+          "score": 0.973,
+          "finding": "Its clues scored 0.97 for usefulness. People averaged 0.71.",
+          "note": "We averaged the scores across 80 trials. The original study tested 100 people."
+        },
+        "numbers": {
+          "value": 0.911,
+          "display": "0.91",
+          "score": 0.911,
+          "finding": "Closeness in value explained 91% of its ratings’ variation.",
+          "note": "The number of edits needed to turn one string of digits into the other explained 7%."
         }
       },
       "selected": false
