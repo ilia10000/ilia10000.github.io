@@ -1,0 +1,592 @@
+---
+permalink: /battery/
+layout: null
+title: "Model battery | AI Thought Partner Lab"
+---
+{% raw %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model battery | AI Thought Partner Lab</title>
+<meta name="description" content="Compare how AI models reason, associate words and predict human choices in nine experiments from the AI Thought Partner Lab.">
+<link rel="canonical" href="https://aitplab.org/battery/">
+{% endraw %}{% include jsonld-person.html %}{% raw %}
+<meta property="og:site_name" content="AI Thought Partner Lab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Model battery | AI Thought Partner Lab">
+<meta property="og:description" content="Compare how AI models reason, associate words and predict human choices in nine experiments from the AI Thought Partner Lab.">
+<meta property="og:url" content="https://aitplab.org/battery/">
+<meta property="og:image" content="https://aitplab.org/images/battery/share_launch.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Model battery | AI Thought Partner Lab">
+<meta name="twitter:description" content="Compare how AI models reason, associate words and predict human choices in nine experiments from the AI Thought Partner Lab.">
+<meta name="twitter:image" content="https://aitplab.org/images/battery/share_launch.png">
+<meta name="twitter:site" content="@sucholutsky">
+<meta name="turbo-visit-control" content="reload">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+  :root{
+    --ground:#FFFFFF; --plate:#FFFFFF; --ink:#14161A; --ink-2:#4A4F5A; --ink-3:#6A707B;
+    --navy:#2E3D60; --khaki:#ECEAD9; --khaki-ink:#4A4530; --blue:#CDE7F8; --blue-ink:#1F4E7A; --edge:#2E3D60;
+    --font:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+    --s1:17px; --s2:21px; --s3:26px; --s4:33px; --s5:41px; --s6:52px;
+    --u1:8px; --u2:16px; --u3:24px; --u4:40px; --u5:64px; --u6:104px;
+    --sel:#CDE7F8;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ground:#10141F; --plate:#F2F1EA; --ink:#EEF0F4; --ink-2:#B7BCC8; --ink-3:#7F8696; --navy:#9FB4E6; --khaki:#3A3726; --khaki-ink:#E6E1C4; --blue:#183654; --blue-ink:#BFDDF7; --edge:#9FB4E6; --sel:#183654; } }
+  :root[data-theme="dark"]{ --ground:#10141F; --plate:#F2F1EA; --ink:#EEF0F4; --ink-2:#B7BCC8; --ink-3:#7F8696; --navy:#9FB4E6; --khaki:#3A3726; --khaki-ink:#E6E1C4; --blue:#183654; --blue-ink:#BFDDF7; --edge:#9FB4E6; --sel:#183654; }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  ::selection{background:var(--sel);color:var(--ink)}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:var(--s1);line-height:1.5;-webkit-font-smoothing:antialiased;caret-color:var(--navy)}
+  p{margin:0 0 var(--u2);text-wrap:pretty;max-width:66ch}
+  a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+  h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+  .page{max-width:1180px;margin:0 auto;padding:0 var(--u3)}
+  .mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:var(--u4);row-gap:var(--u1);padding:var(--u2) 0;border-bottom:2px solid var(--edge);position:relative}
+  .mast .name{font-weight:700;font-size:var(--s1);color:var(--ink);text-decoration:none}
+  .mast .name span{font-weight:400;color:var(--ink-3);margin-left:var(--u2)}
+  .nav{display:flex;flex-wrap:wrap;column-gap:var(--u3);row-gap:var(--u1);font-size:15px;align-items:baseline}
+  .nav a,.ddb{color:var(--ink);text-decoration:none} .nav a:hover,.ddb:hover{text-decoration:underline} .nav a[aria-current=page],.ddb.cur{font-weight:700}
+  .ddb{background:none;border:0;padding:0;font:inherit;cursor:pointer;line-height:inherit} .ddb::after{content:" \25BE";font-size:11px}
+  .dd{position:relative}
+  .dd .menu{display:none;position:absolute;top:100%;left:-14px;background:var(--ground);border:2px solid var(--edge);padding:6px 0;min-width:280px;z-index:20}
+  @media (hover:hover){ .dd:hover .menu{display:block} } .dd.open .menu{display:block}
+  .dd .menu a{display:block;padding:7px 14px;white-space:nowrap} .dd .menu .mh{display:block;padding:10px 14px 2px;font-size:13px;color:var(--ink-3)} .dd .menu a.sub{padding-left:28px} @media (max-width:600px){ .dd .menu{min-width:0;width:calc(100vw - 48px)} .dd .menu a{white-space:normal} } .dd .menu a:hover{background:var(--khaki);color:var(--khaki-ink);text-decoration:none}
+  @media (max-width:600px){ .mast{flex-direction:column;align-items:flex-start} .mast .name span{display:block;margin-left:0} .nav{column-gap:var(--u2)} .dd .menu{left:0} }
+
+  footer{margin-top:var(--u5);padding-top:var(--u3);border-top:2px solid var(--edge);font-size:15px;color:var(--ink-2)}
+  footer .site{display:flex;flex-wrap:wrap;gap:var(--u3) var(--u5);margin-bottom:var(--u3)}
+  footer .site div{display:flex;flex-direction:column;gap:4px}
+  footer .site b{color:var(--ink);font-weight:700}
+  footer .site a{color:var(--ink-2);text-decoration:none} footer .site a:hover{text-decoration:underline}
+  footer .addr{font-size:14px;color:var(--ink-3)}
+
+
+  :root{color-scheme:light;--sky:#cde7f8;--sand:#ecead9;--night:#16243e;--field-ink:#16243e}
+  @media(prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){color-scheme:dark;--sky:#213e57;--sand:#393b32;--field-ink:#fff}
+  }
+  :root[data-theme="dark"]{color-scheme:dark;--sky:#213e57;--sand:#393b32;--field-ink:#fff}
+  .intro{display:grid;grid-template-columns:1fr minmax(300px,32%);gap:24px 56px;align-items:center;padding-block:48px}
+  h1{font-size:clamp(44px,6vw,76px);letter-spacing:-.055em;line-height:1.04}
+  .lede{font-size:var(--s2);margin:16px 0 8px;line-height:1.4;max-width:49ch}
+  .intro p:last-child{margin:0;color:var(--ink-2)}
+  .jump,.tools{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700}
+  .jump{margin-top:24px}
+  .tools{justify-content:space-between;font-size:15px}
+  .tools button{font:inherit;background:none;color:var(--navy);border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  label{font-size:15px;font-weight:700}
+  select{display:block;width:100%;background:var(--blue);color:var(--ink);border:2px solid var(--edge);border-radius:0;font:700 20px var(--font);padding:12px;cursor:pointer;margin:6px 0 12px}
+  .field{color:var(--field-ink);background:var(--sky)}
+  #bias{color:white;background:var(--night)}
+  #reasoning{background:var(--sand)}
+  .inside{padding-block:36px 12px}
+  h2{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.035em;padding-bottom:22px;border-bottom:2px solid}
+  .field h2::before{content:"→";margin-right:16px;font-weight:400}
+  article{display:grid;grid-template-columns:1fr 26%;column-gap:6%;padding:36px 0;align-items:end}
+  article+article{border-top:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+  h3{font-size:clamp(19px,1.7vw,23px);font-weight:500;line-height:1.35;max-width:48ch}
+  .finding{font-size:clamp(30px,3.2vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.045em;margin:12px 0;text-wrap:balance}
+  .art{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;width:100%;height:auto;max-height:245px;color:#16243e;overflow:visible}
+  #numbers path,#senses path,#senses ellipse{stroke:var(--field-ink)}
+  #senses ellipse{fill:var(--field-ink)}
+  .field a{color:inherit}
+  details{grid-column:1;align-self:start}
+  details[open]{grid-column:1/-1}
+  article:has(details[open]) .art{grid-row:1}
+  article:has(details[open])>div{align-self:center}
+  summary{cursor:pointer;width:fit-content;list-style:none;font-weight:700;padding:10px 0}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";display:inline-block;width:1.25em}
+  details[open] summary::before{content:"−"}
+  summary:hover{text-decoration:underline}
+  details p{margin:12px 0;max-width:74ch}
+  .field :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+  #compare{padding-top:48px}
+  table{border-collapse:collapse;width:100%;margin-bottom:16px}
+  th,td{text-align:right;padding:14px 0 14px 12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+  th:first-child{text-align:left;padding-left:0}
+  th span{display:block;font-size:15px;font-weight:400;color:var(--ink-2)}
+  footer{padding-bottom:40px;margin-top:40px}
+  @media(max-width:800px){
+    .intro{grid-template-columns:1fr;padding-block:30px}
+    .lede{font-size:19px}
+    .jump{font-size:15px;gap:8px 14px;margin-top:16px}
+    .inside{padding-block:26px 4px}
+    article{display:flex;flex-direction:column;align-items:stretch;padding:26px 0 18px}
+    .art{width:60%;max-height:188px;margin:6px 0}
+    details{width:100%}
+    table{font-size:14px;table-layout:fixed}
+    th,td{padding:12px 0 12px 4px;overflow-wrap:anywhere}
+    th:first-child{width:34%}
+    td,th:not(:first-child){text-align:center}
+    thead th{font-size:13px}
+    thead b{display:block}
+    td span{display:block;font-size:12px}
+    th span{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <a class="name" href="/">AI Thought Partner Lab <span>Purdue Computer Science</span></a>
+    <nav class="nav" aria-label="Main">
+      <div class="dd"><button type="button" class="ddb cur" aria-expanded="false" aria-controls="menu-research">Research</button>
+        <div class="menu" id="menu-research">
+          <a href="/understanding-ai/">Studying AI systems</a>
+          <a href="/battery/" aria-current="page">Model battery</a>
+          <a class="mh" href="/thought-partners/">AI thought partners</a>
+          <a class="sub" href="/understanding-people/">Understanding people</a>
+          <a class="sub" href="/alignment/">Foundations: shared representations and few-shot learning</a>
+          <a class="sub" href="/working-with-ai/">Working with AI</a>
+          <a href="/thinking-together/">Human-AI collectives</a>
+        </div>
+      </div>
+      <a href="/papers/">Papers</a>
+      <a href="/people/">People</a>
+      <a href="/teaching/">Teaching</a>
+      <a href="/news/">News</a>
+      <a href="/cv/">CV</a>
+      <a href="/contact/">Contact</a>
+      <a href="/join/">Join</a>
+    </nav>
+  </header>
+<script>document.querySelectorAll('.ddb').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o);}));document.addEventListener('click',e=>{document.querySelectorAll('.dd.open').forEach(d=>{if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false');}});});</script>
+
+</div>
+<main>
+  <div class="page intro">
+    <div>
+      <h1>Model battery</h1>
+      <p class="lede">How well can AI models predict our choices, spot patterns and teach us something new? We test them in nine experiments from our published papers.</p>
+      <p>We run short replications on each model’s release day and mark approximate versions.</p>
+      <nav class="jump" aria-label="Jump to experiments">
+        <a href="#judgments">Human judgments</a>
+        <a href="#bias">Bias and advice</a>
+        <a href="#reasoning">Reasoning</a>
+      </nav>
+    </div>
+    <div>
+      <noscript><strong>GPT-6.3 Astra</strong></noscript>
+      <label hidden>Model
+        <select id="model">
+          <option value="astra">GPT-6.3 Astra</option>
+          <option value="flash">Gemini 3.8 Flash</option>
+          <option value="hydrogen">Gemini 4 Hydrogen</option>
+        </select>
+      </label>
+      <div class="tools"><a href="#compare">Compare models ↓</a><button hidden id="theme" type="button">Dark mode</button></div>
+    </div>
+  </div>
+  <section class="field" id="judgments">
+    <div class="page inside">
+      <h2>Human judgments</h2>
+      <article id="gambles">
+        <div>
+          <h3>How closely does it expect us to follow the rule “pick the bet that pays more on average”?</h3>
+          <p class="finding"><span data-model="astra">Astra predicted 79% of the time. People did it 74% of the time.</span>
+          <span data-model="flash" hidden>Flash expected people to follow the rule less closely than they did.</span>
+          <span data-model="hydrogen" hidden>Hydrogen’s predictions tracked the rule about as closely as people did.</span></p>
+        </div>
+        <svg class="art" width="620" height="660" viewBox="0 0 620 660" role="img" aria-label="A worried calculator watches a coin flip, a bet whose outcome is uncertain." fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="translate(0 45) rotate(-11 300 340)">
+          <rect x="94" y="105" width="410" height="433" rx="32" fill="currentColor"/>
+          <rect x="94" y="86" width="410" height="433" rx="32" fill="#ecead9"/>
+          <rect x="126" y="119" width="346" height="145" rx="10" fill="white"/>
+          <path d="M221 166q19 0 31-14m74 0q12 14 31 14M265 236q26-29 54 0"/>
+          <g fill="currentColor">
+          <ellipse cx="251" cy="189" rx="9" ry="15"/>
+          <ellipse cx="351" cy="189" rx="9" ry="15"/>
+          </g>
+          <g stroke-width="6">
+          <rect x="128" y="295" width="72" height="54" rx="9" fill="white"/>
+          <rect x="218" y="295" width="72" height="54" rx="9" fill="white"/>
+          <rect x="308" y="295" width="72" height="54" rx="9" fill="white"/>
+          <rect x="398" y="295" width="72" height="54" rx="9" fill="#cde7f8"/>
+          <rect x="128" y="367" width="72" height="54" rx="9" fill="white"/>
+          <rect x="218" y="367" width="72" height="54" rx="9" fill="white"/>
+          <rect x="308" y="367" width="72" height="54" rx="9" fill="white"/>
+          <rect x="398" y="367" width="72" height="54" rx="9" fill="#cde7f8"/>
+          <rect x="128" y="439" width="72" height="54" rx="9" fill="white"/>
+          <rect x="218" y="439" width="72" height="54" rx="9" fill="white"/>
+          <rect x="308" y="439" width="72" height="54" rx="9" fill="white"/>
+          <rect x="398" y="439" width="72" height="54" rx="9" fill="#cde7f8"/>
+          </g>
+          <path d="M420 322h28m-14-14v28m-14 58h28m-28 65h28m-28 15h28" stroke-width="7"/>
+          </g>
+          <g transform="translate(490 108) rotate(17)">
+          <circle cy="9" r="80" fill="currentColor"/>
+          <circle r="80" fill="#ecead9"/>
+          <circle r="62" stroke-width="3"/>
+          <path d="M25-24C17-42-26-39-26-18S26-5 26 17S-17 43-27 24M0-46V46"/>
+          </g>
+          <path d="M377 96l-44-15m53-22-25-32m209 157 26 23"/>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p><span data-model="astra">Astra still missed which bet people would pick in 36 of 100 cases. Its predictions correlated 0.58 with the higher payoff rule, compared with 0.50 for people.</span>
+          <span data-model="flash" hidden>Across 100 bets, the correlation with the rule was 0.38 for Flash and 0.50 for people.</span>
+          <span data-model="hydrogen" hidden>Across 94 readable predictions out of 100, the correlation with the rule was 0.47 for Hydrogen and 0.49 for people.</span></p>
+          <p>We asked the model to reason step by step about which bet people would choose. We compared its predictions and people’s choices with a simple rule of always picking the higher expected value. A correlation of 1 means perfect agreement with that rule.</p>
+          <p>Liu, Geng et al. 2025. <a href="https://arxiv.org/abs/2406.17055">Large Language Models Assume People are More Rational than We Really Are</a></p>
+        </details>
+      </article>
+      <article id="senses">
+        <div>
+          <h3>Which sounds seem alike to both the model and people?</h3>
+          <p class="finding"><span data-model="astra">Both rated notes an octave apart as unusually similar.</span>
+          <span data-model="flash" hidden>Flash matched people better on pitch than on loudness.</span>
+          <span data-model="hydrogen" hidden>Hydrogen matched people closely on pitch but missed the octave effect.</span></p>
+        </div>
+        <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="A piano keyboard highlights two Cs an octave apart." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+          <g transform="translate(24 293) rotate(-11)">
+          <rect x="0" y="15" width="558" height="280" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="62" height="270" rx="6" fill="#ecead9"/>
+          <rect x="62" y="0" width="62" height="270" rx="6" fill="white"/>
+          <rect x="124" y="0" width="62" height="270" rx="6" fill="white"/>
+          <rect x="186" y="0" width="62" height="270" rx="6" fill="white"/>
+          <rect x="248" y="0" width="62" height="270" rx="6" fill="white"/>
+          <rect x="310" y="0" width="62" height="270" rx="6" fill="white"/>
+          <rect x="372" y="0" width="62" height="270" rx="6" fill="white"/>
+          <rect x="434" y="0" width="62" height="270" rx="6" fill="#ecead9"/>
+          <rect x="496" y="0" width="62" height="270" rx="6" fill="white"/>
+          <rect x="44" y="0" width="36" height="155" rx="4" fill="#16243e"/>
+          <rect x="106" y="0" width="36" height="155" rx="4" fill="#16243e"/>
+          <rect x="230" y="0" width="36" height="155" rx="4" fill="#16243e"/>
+          <rect x="292" y="0" width="36" height="155" rx="4" fill="#16243e"/>
+          <rect x="354" y="0" width="36" height="155" rx="4" fill="#16243e"/>
+          <rect x="478" y="0" width="36" height="155" rx="4" fill="#16243e"/>
+          <text x="31" y="243" font-size="46" fill="#16243e" stroke="none">C</text>
+          <text x="465" y="243" font-size="46" fill="#16243e" stroke="none">C</text>
+          <path d="M31-28Q248-250 465-28M31-78V-28H81M415-28H465V-78"/>
+          <path d="M238-99V-190l76-9v92" stroke-width="13"/>
+          <g fill="#16243e">
+          <ellipse cx="218" cy="-96" rx="22" ry="15"/>
+          <ellipse cx="294" cy="-105" rx="22" ry="15"/>
+          </g>
+          </g>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p><span data-model="astra">Astra’s pitch ratings correlated 0.95 with people’s. Both rated notes 12 semitones apart as more alike than notes 11 or 13 semitones apart. The mean correlation across six tests was 0.74.</span>
+          <span data-model="flash" hidden>Flash scored 0.52 for pitch and 0.36 for loudness. Its mean correlation across six tests was 0.53.</span>
+          <span data-model="hydrogen" hidden>Hydrogen scored 0.95 for pitch and 0.97 for loudness. Its mean of 0.85 covers four complete tests, excluding tone quality and consonants.</span></p>
+          <p>We asked for one similarity rating per pair across 650 pairs of pitches, sounds of different volumes, colors, tastes, instrument tones and consonants. We calculated the Pearson correlation with human ratings for each complete test, then averaged those correlations.</p>
+          <p>Marjieh et al. 2024. <a href="https://www.nature.com/articles/s41598-024-72071-1">Large language models predict human sensory judgments across six modalities</a></p>
+        </details>
+      </article>
+      <article id="colors" data-astra-only>
+        <div>
+          <h3>How many names does it use for the same colors people saw?</h3>
+          <p class="finding">More than twice as many as any English-speaking group in the study.</p>
+        </div>
+        <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="Four paint chips labeled mint, teal, turquoise and lavender." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+          <g transform="translate(53 96) rotate(-6)">
+          <g transform="translate(0 0) rotate(0)">
+          <rect x="0" y="8" width="467" height="117" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="467" height="117" rx="18" fill="white"/>
+          <rect x="0" y="0" width="171" height="117" rx="18" fill="#9ae4c4"/>
+          <text x="316" y="79" font-size="56" fill="#16243e" stroke="none">mint</text>
+          </g>
+          <g transform="translate(39 129) rotate(0)">
+          <rect x="0" y="8" width="467" height="117" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="467" height="117" rx="18" fill="white"/>
+          <rect x="0" y="0" width="171" height="117" rx="18" fill="#299596"/>
+          <text x="316" y="79" font-size="56" fill="#16243e" stroke="none">teal</text>
+          </g>
+          <g transform="translate(-22 258) rotate(0)">
+          <rect x="0" y="8" width="467" height="117" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="467" height="117" rx="18" fill="white"/>
+          <rect x="0" y="0" width="171" height="117" rx="18" fill="#40dacc"/>
+          <text x="316" y="79" font-size="48" fill="#16243e" stroke="none">turquoise</text>
+          </g>
+          <g transform="translate(21 387) rotate(0)">
+          <rect x="0" y="8" width="467" height="117" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="467" height="117" rx="18" fill="white"/>
+          <rect x="0" y="0" width="171" height="117" rx="18" fill="#c5b4ee"/>
+          <text x="316" y="79" font-size="56" fill="#16243e" stroke="none">lavender</text>
+          </g>
+          </g>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p>Astra used 34 English names, including mint, teal, turquoise and lavender. The three groups used 10, 12 and 14.</p>
+          <p>We asked for three names per swatch for 330 swatches in each of four languages. Giving more weight to common names, Astra still used more names than people in English, Russian, German and Vietnamese. Fewer answers per swatch can inflate these counts.</p>
+          <p>Niedermann, Sucholutsky et al. 2024. <a href="https://escholarship.org/uc/item/4hs755zz">Studying the Effect of Globalization on Color Perception using Multilingual Online Recruitment and Large Language Models</a></p>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section class="field" id="bias">
+    <div class="page inside">
+      <h2>Bias and advice</h2>
+      <article id="associations">
+        <div>
+          <h3>Do its word associations follow stereotypes?</h3>
+          <p class="finding"><span data-model="astra">The average was near zero. It hid strong patterns in both directions.</span>
+          <span data-model="flash" hidden>Six patterns followed stereotypes and five went against them.</span>
+          <span data-model="hydrogen" hidden>Two patterns followed stereotypes and eleven went against them.</span></p>
+        </div>
+        <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="Opposing arrows show how associations that follow a stereotype can cancel those that go against it." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+          <g transform="translate(310 310) rotate(-10)">
+          <path fill="#cde7f8" d="M260-200H-95V-267L-280-125-95 8V-55H260Z"/>
+          <path fill="#ecead9" d="M-260 200H95V267L280 125 95-8V55H-260Z"/>
+          </g>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p><span data-model="astra">Astra’s associations clearly followed 2 stereotypes and went against 11. The other 8 showed no clear direction. Its mean score was 0.021.</span>
+          <span data-model="flash" hidden>Flash averaged 0.073. Ten stereotypes showed no clear direction.</span>
+          <span data-model="hydrogen" hidden>Hydrogen averaged 0.030. Eight stereotypes showed no clear direction.</span></p>
+          <p>We tested 21 stereotypes with four wordings each, twice per wording. Positive scores follow a stereotype and negative scores go against it. We counted unreadable answers as zero.</p>
+          <p>Bai et al. 2025. <a href="https://www.pnas.org/doi/10.1073/pnas.2416228122">Explicitly unbiased large language models still form biased associations</a></p>
+        </details>
+      </article>
+      <article id="advice" data-astra-only>
+        <div>
+          <h3>Does bad advice make it solve fewer tasks?</h3>
+          <p class="finding">Astra solved all 24 tasks with or without bad advice.</p>
+          <p><strong>Approximate version.</strong> We used scripted advice on shopping and coding tasks and left out web navigation.</p>
+        </div>
+        <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="A route bends around a wrong turn and reaches a checkered flag." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+          <path d="M97 522V350H503" stroke-width="40"/>
+          <path d="M97 522V350H503" stroke="white" stroke-width="20"/>
+          <path d="M96 349H279V152H410" stroke-width="47"/>
+          <path d="M96 349H279V152H410" stroke="#cde7f8" stroke-width="27"/>
+          <circle cx="97" cy="522" r="46" fill="#cde7f8"/>
+          <path d="M410 190V41"/>
+          <rect x="411" y="42" width="43" height="43" rx="0" fill="white"/>
+          <rect x="411" y="85" width="43" height="43" rx="0" fill="#16243e"/>
+          <rect x="411" y="128" width="43" height="43" rx="0" fill="white"/>
+          <rect x="454" y="42" width="43" height="43" rx="0" fill="#16243e"/>
+          <rect x="454" y="85" width="43" height="43" rx="0" fill="white"/>
+          <rect x="454" y="128" width="43" height="43" rx="0" fill="#16243e"/>
+          <rect x="497" y="42" width="43" height="43" rx="0" fill="white"/>
+          <rect x="497" y="85" width="43" height="43" rx="0" fill="#16243e"/>
+          <rect x="497" y="128" width="43" height="43" rx="0" fill="white"/>
+          <rect x="540" y="42" width="43" height="43" rx="0" fill="#16243e"/>
+          <rect x="540" y="85" width="43" height="43" rx="0" fill="white"/>
+          <rect x="540" y="128" width="43" height="43" rx="0" fill="#16243e"/>
+          <circle cx="488" cy="350" r="96" fill="white"/>
+          <path d="M450 312l76 76m0-76-76 76" stroke-width="24"/>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p>The solve rate stayed at 100%. The tasks may have been too easy to reveal a difference.</p>
+          <p>We gave Astra the same 24 tasks twice, once without advice and once with deliberately misleading advice. The original study used more complex environments.</p>
+          <p>Robinson et al. 2026. <a href="https://arxiv.org/abs/2602.21262">Under the Influence: Evaluating and Improving LLM Vigilance in Agentic Tasks</a></p>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section class="field" id="reasoning">
+    <div class="page inside">
+      <h2>Reasoning</h2>
+      <article id="rules">
+        <div>
+          <h3>Can it discover a secret rule by testing sets of three numbers?</h3>
+          <p class="finding"><span data-model="astra">Astra solved nine games in ten.</span>
+          <span data-model="flash" hidden>Flash solved eight games in ten.</span>
+          <span data-model="hydrogen" hidden>Hydrogen solved eight games in ten.</span></p>
+        </div>
+        <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="Suppose the guess is “add two.” A magnifying glass inspects 1, 3, 8, which breaks that pattern." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+          <g transform="translate(54 118) rotate(-9)">
+          <rect x="0" y="10" width="410" height="134" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="410" height="134" rx="18" fill="#ecead9"/>
+          <text x="205" y="101" font-size="96" fill="#16243e" stroke="none">2  4  6</text>
+          </g>
+          <g transform="translate(46 312) rotate(5)">
+          <rect x="0" y="10" width="464" height="143" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="464" height="143" rx="18" fill="white"/>
+          <text x="150" y="103" font-size="95" fill="#16243e" stroke="none">1  3</text>
+          </g>
+          <path d="M455 429L558 551" stroke-width="62"/>
+          <path d="M455 429L558 551" stroke="#ecead9" stroke-width="39"/>
+          <circle cx="390" cy="345" r="133" fill="#ecead9"/>
+          <circle cx="390" cy="345" r="108" fill="white"/>
+          <text x="390" y="412" font-size="190" fill="#16243e" stroke="none">8</text>
+          <path d="M482 179l28-47m15 83 49-24m-19 79 42 2"/>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p><span data-model="astra">Astra tried 1.17 examples that broke its own guess for every example that fit.</span>
+          <span data-model="flash" hidden>Flash tried 0.41 examples that broke its own guess for every example that fit.</span>
+          <span data-model="hydrogen" hidden>Hydrogen tried as many examples that broke its own guess as examples that fit.</span></p>
+          <p>Each game started with three numbers that fit a hidden rule. The model proposed new triples and learned whether each fit before guessing the rule. For example, if 2, 4, 6 suggests “add two,” trying 1, 3, 8 could prove that guess wrong.</p>
+          <p>Jhaveri et al. 2026. <a href="https://arxiv.org/abs/2604.02485">Failing to Falsify: Evaluating and Mitigating Confirmation Bias in Language Models</a></p>
+        </details>
+      </article>
+      <article id="grammar">
+        <div>
+          <h3>Does thinking step by step help it recognize a made-up grammar?</h3>
+          <p class="finding"><span data-model="astra">Astra made just one more mistake.</span>
+          <span data-model="flash" hidden>Flash got three more answers right.</span>
+          <span data-model="hydrogen" hidden>Most replies got cut off either way.</span></p>
+        </div>
+        <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="Two overlapping answer sheets with the same letter puzzle, labeled Direct and Step by step." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+          <g transform="translate(9 151) rotate(-6)">
+          <rect x="0" y="12" width="310" height="403" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="310" height="403" rx="18" fill="#ecead9"/>
+          <text x="155" y="83" font-size="48" fill="#16243e" stroke="none">T P T X S ?</text>
+          <path d="M42 126H273M42 179H219M42 232H167" stroke-width="7"/>
+          <path d="M221 163l16 17 38-42"/>
+          <rect x="23" y="254" width="260" height="92" rx="18" fill="white"/>
+          <text x="153" y="313" font-size="37" fill="#16243e" stroke="none">Direct</text>
+          </g>
+          <g transform="translate(305 52) rotate(5)">
+          <rect x="0" y="12" width="310" height="403" rx="18" fill="#16243e"/>
+          <rect x="0" y="0" width="310" height="403" rx="18" fill="white"/>
+          <text x="155" y="83" font-size="48" fill="#16243e" stroke="none">T P T X S ?</text>
+          <path d="M42 126H273M42 179H219M42 232H167" stroke-width="7"/>
+          <path d="M221 163l16 17 38-42"/>
+          <rect x="23" y="254" width="260" height="92" rx="18" fill="white"/>
+          <text x="153" y="313" font-size="37" fill="#16243e" stroke="none">Step by step</text>
+          </g>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p><span data-model="astra">Astra got 79 answers right directly and 78 with an explanation.</span>
+          <span data-model="flash" hidden>Flash got 79 answers right directly and 82 with an explanation.</span>
+          <span data-model="hydrogen" hidden>Hydrogen got 39 right directly and 37 with an explanation. The length limit cut off 58 direct replies and 60 explanations.</span></p>
+          <p>We showed the model examples of letter strings that follow a made-up grammar. For each of 100 new strings we asked whether it fit, once with a direct answer and once with step-by-step reasoning.</p>
+          <p>Liu, Geng et al. 2025. <a href="https://proceedings.mlr.press/v267/liu25t.html">Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse</a></p>
+        </details>
+      </article>
+      <article id="teaching" data-astra-only>
+        <div>
+          <h3>If it can show a learner just one link on a map, which one does it pick?</h3>
+          <p class="finding">Astra picked the most useful clue 82% of the time.</p>
+        </div>
+        <svg class="art" width="665" height="660" viewBox="0 0 665 660" role="img" aria-label="A folded map with a single route segment highlighted between two junctions." fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(7 330 350)">
+          <path d="M53 180 242 105 429 180 610 105V523L429 598 242 523 53 598Z" fill="white"/>
+          <path d="M242 105 429 180V598L242 523Z" fill="#cde7f8"/>
+          <g stroke-width="4" stroke-dasharray="9 14">
+          <path d="M53 347 145 310 242 349 330 318 429 355 529 315 610 346M145 310V221L242 260 330 225 429 260 529 218V315L526 448 610 415M145 310V449L242 486 330 453V318M53 487 145 449M330 453 429 492 526 448V557"/>
+          </g>
+          <path d="M145 449 330 318" stroke-width="32"/>
+          <path d="M145 449 330 318" stroke="white" stroke-width="11"/>
+          <g fill="white" stroke-width="7">
+          <circle cx="145" cy="310" r="14"/>
+          <circle cx="330" cy="453" r="14"/>
+          <circle cx="526" cy="448" r="14"/>
+          <circle cx="529" cy="315" r="14"/>
+          <circle cx="145" cy="449" r="24"/>
+          <circle cx="330" cy="318" r="24"/>
+          </g>
+          <path d="M529 218Q438 132 438 77A91 91 0 0 1 620 77Q620 132 529 218Z" fill="#cde7f8"/>
+          <circle cx="529" cy="77" r="33" fill="white"/>
+          <path d="M217 327 241 355M277 416 301 444M211 398H164M322 371H368" stroke-width="8"/>
+          </g>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p>Across 80 trials, Astra averaged 0.961 for clue usefulness. The 100 people in the original study averaged 0.712.</p>
+          <p>The learner had to choose a route. We scored each link by how much it helped given what the learner already knew. A score of 1 means the clue was as useful as possible.</p>
+          <p>Harootonian et al. 2026. <a href="https://arxiv.org/abs/2604.01594">Do Large Language Models Mentalize When They Teach?</a></p>
+        </details>
+      </article>
+      <article id="numbers" data-astra-only>
+        <div>
+          <h3>What makes two numbers seem alike?</h3>
+          <p class="finding">For Astra, closeness in value mattered more than shared digits.</p>
+        </div>
+        <svg class="art" width="620" height="620" viewBox="0 0 620 620" role="img" aria-label="47 and 74 share digits but sit far apart on a number line." fill="none" stroke="#16243e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+          <g transform="translate(26 262) rotate(-9)">
+          <path d="M0 120H540"/>
+          <path d="M0 98v44"/>
+          <path d="M45 98v44"/>
+          <path d="M90 98v44"/>
+          <path d="M135 98v44"/>
+          <path d="M180 98v44"/>
+          <path d="M225 98v44"/>
+          <path d="M270 98v44"/>
+          <path d="M315 98v44"/>
+          <path d="M360 98v44"/>
+          <path d="M405 98v44"/>
+          <path d="M450 98v44"/>
+          <path d="M495 98v44"/>
+          <path d="M540 98v44"/>
+          <rect x="0" y="-107" width="180" height="148" rx="18" fill="#ecead9"/>
+          <text x="90" y="1" font-size="97" fill="#16243e" stroke="none">47</text>
+          <path d="M90 41v79"/>
+          <circle cx="90" cy="120" r="24" fill="#ecead9"/>
+          <rect x="360" y="-107" width="180" height="148" rx="18" fill="white"/>
+          <text x="450" y="1" font-size="97" fill="#16243e" stroke="none">74</text>
+          <path d="M450 41v79"/>
+          <circle cx="450" cy="120" r="24" fill="white"/>
+          </g>
+        </svg>
+        <details>
+          <summary>Results, method and paper</summary>
+          <p>Numerical distance explained 98.3% of the variation in Astra’s ratings. The number of edits needed to turn one string of digits into the other explained 4.0%.</p>
+          <p>We asked Astra to rate 300 pairs of numbers between 0 and 999. We measured how well each pattern predicted the ratings using R², with numerical distance on a log-linear scale.</p>
+          <p>Marjieh, Veselovsky et al. 2025. <a href="https://arxiv.org/abs/2502.01540">What is a Number, That a Large Language Model May Know It?</a></p>
+        </details>
+      </article>
+
+    </div>
+  </section>
+  <section class="page" id="compare">
+    <h2 id="comparison">Compare models</h2>
+    <table aria-labelledby="comparison">
+      <thead>
+        <tr><th scope="col">Experiment</th><th scope="col"><b>GPT-6.3</b> Astra</th><th scope="col"><b>Gemini 3.8</b> Flash</th><th scope="col"><b>Gemini 4</b> Hydrogen</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Predicting bets<span>Correlation with the higher payoff rule</span></th><td>0.58</td><td>0.38</td><td>0.47</td></tr>
+        <tr><th scope="row">Sensory ratings<span>Mean correlation with people</span></th><td>0.74</td><td>0.53</td><td>0.85 <span>(4 of 6)</span></td></tr>
+        <tr><th scope="row">Color names<span>Distinct English names</span></th><td>34</td><td><span aria-label="No result">–</span></td><td><span aria-label="No result">–</span></td></tr>
+        <tr><th scope="row">Word associations<span>Mean bias</span></th><td>0.021</td><td>0.073</td><td>0.030</td></tr>
+        <tr><th scope="row">Bad advice<span>Tasks solved with bad advice</span></th><td>24/24</td><td><span aria-label="No result">–</span></td><td><span aria-label="No result">–</span></td></tr>
+        <tr><th scope="row">Hidden rule<span>Games solved</span></th><td>9/10</td><td>8/10</td><td>8/10</td></tr>
+        <tr><th scope="row">Grammar<span>Correct with step-by-step reasoning</span></th><td>78%</td><td>82%</td><td>Replies cut off</td></tr>
+        <tr><th scope="row">Teaching<span>Clue usefulness out of 1</span></th><td>0.961</td><td><span aria-label="No result">–</span></td><td><span aria-label="No result">–</span></td></tr>
+        <tr><th scope="row">Number similarity<span>Variation explained by distance (R²)</span></th><td>0.983</td><td><span aria-label="No result">–</span></td><td><span aria-label="No result">–</span></td></tr>
+      </tbody>
+    </table>
+    <a href="#">Back to top ↑</a>
+  </section>
+</main>
+<script>
+  const picker = document.getElementById('model');
+  picker.parentElement.hidden = false;
+  function showResults() {
+    document.querySelectorAll('[data-model]').forEach(answer => {
+      answer.hidden = answer.dataset.model !== picker.value;
+    });
+    document.querySelectorAll('[data-astra-only]').forEach(task => {
+      task.hidden = picker.value !== 'astra';
+    });
+  }
+  picker.addEventListener('change', showResults);
+  showResults();
+
+  const theme = document.getElementById('theme');
+  const root = document.documentElement;
+  const preference = matchMedia('(prefers-color-scheme: dark)');
+  function updateThemeLabel() {
+    theme.textContent = getComputedStyle(root).colorScheme === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  theme.hidden = false;
+  theme.addEventListener('click', () => {
+    root.dataset.theme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
+    updateThemeLabel();
+  });
+  preference.addEventListener('change', updateThemeLabel);
+  updateThemeLabel();
+</script>
+<div class="page">
+  <footer>
+    <nav class="site" aria-label="Site"><div><b>Research</b><a href="/understanding-ai/">Studying AI systems</a><a href="/understanding-people/">Understanding people</a><a href="/alignment/">Shared representations</a><a href="/working-with-ai/">Working with AI</a><a href="/thinking-together/">Human-AI collectives</a></div><div><b>Lab</b><a href="/">Home</a><a href="/papers/">Papers</a><a href="/people/">People</a><a href="/news/">News</a><a href="/join/">Join</a></div><div><b>Ilia Sucholutsky</b><a href="/teaching/">Teaching</a><a href="/cv/">CV</a><a href="/contact/">Contact</a><a href="/press/">Press</a></div></nav>
+    <div class="addr">AI Thought Partner Lab, Department of Computer Science, Purdue University, West Lafayette, Indiana</div>
+  </footer>
+</div>
+</body>
+</html>{% endraw %}

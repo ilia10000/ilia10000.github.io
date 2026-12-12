@@ -11,6 +11,8 @@ The lab asks what a system must understand about individuals, pairs, and groups 
 
 ## Research
 
+- [Model battery](https://aitplab.org/battery/): compare how AI models reason and predict human judgments in nine experiments from the lab’s papers.
+
 - [AI thought partners](https://aitplab.org/thought-partners/): what an AI thought partner is, the three properties it needs, where the idea comes from, risks, key papers and common questions.
 
 The research program is told as five stories, each defined by its object of study.
