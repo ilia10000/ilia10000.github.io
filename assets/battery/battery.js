@@ -1,4 +1,4 @@
-fetch('/assets/battery/battery_data.json').then(response => {
+fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
   if (!response.ok) throw Error(response.statusText);
   return response.json();
 }).then(({axes, models, selection}) => {
