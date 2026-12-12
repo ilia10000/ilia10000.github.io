@@ -214,7 +214,7 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
     const caption=$('#map-caption'),svg=$('#scatter');
     const notes={
       a:'Above the dashed line, models agree more with their peers than with people.',
-      b:'Closer to the centre means closer to people. Neighbours around the circle tend to agree.',
+      b:'Closer to the centre means closer to people. Around the circle, a bigger gap between neighbours means they agree less.',
       c:'Follow two branches to their first meeting. A shorter distance means more similar rankings.'
     };
     const hint='Select a label to update the radar and leaderboard.';
@@ -280,8 +280,12 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
           tick(cx,cy-r*scale+4,fmt(1-r));
           boxes.push([cx-19,cy-r*scale-9,cx+19,cy-r*scale+9]);
         }
-        data.circle.forEach((id,i)=>{
-          const angle=2*Math.PI*(i+.5)/data.circle.length;
+        // Angular gaps are proportional to disagreement (1 − ρ) between circular neighbours, with a small floor so labels stay legible.
+        const order=data.circle, gaps=order.map((id,i)=>Math.max(.02,1-data.matrix[id][order[(i+1)%order.length]]));
+        const total=gaps.reduce((s,g)=>s+g,0), starts=[];
+        gaps.reduce((acc,g,i)=>(starts[i]=acc,acc+g),0);
+        order.forEach((id,i)=>{
+          const angle=2*Math.PI*starts[i]/total;
           const r=(1-points[id].human)*scale;
           Object.assign(points[id],{x:cx+r*Math.sin(angle),y:cy-r*Math.cos(angle)});
         });
