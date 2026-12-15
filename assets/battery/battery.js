@@ -62,7 +62,7 @@ fetch('/assets/battery/battery_data.json?t='+Date.now()).then(response => {
   });
 
   function chart(svg) {
-    const spokes = axes.filter(a=>a.group===svg.id);
+    const spokes = axes.filter(a=>a.group===svg.id && a.radar!==false);
     function draw(tag, attrs, parent=svg) {
       const node = document.createElementNS(svg.namespaceURI,tag);
       for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
